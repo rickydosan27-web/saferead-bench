@@ -102,9 +102,9 @@ def request(executable: Path, working: Path, blob: bytes, queries: list[dict], m
 def collect(executable: Path, tasks: Path, cache: Path, models: list[str],
             samples: int, budget: Decimal, workers: int, rolling: bool = False) -> None:
     executable = executable.resolve(strict=True)
-    if not (samples >= 1 and 1 <= workers <= 6 and budget.is_finite() and Decimal(0) < budget <= 5
+    if not (samples >= 1 and 1 <= workers <= 6 and budget.is_finite() and Decimal(0) < budget <= 10
             and len(set(models)) == len(models)):
-        raise ValueError("Need a positive sample limit, up to six workers and a budget from 0 to 5 USD")
+        raise ValueError("Need a positive sample limit, up to six workers and a budget from 0 to 10 USD")
     cache.mkdir(parents=True, exist_ok=True)
     working = cache / "_work"
     working.mkdir(exist_ok=True)

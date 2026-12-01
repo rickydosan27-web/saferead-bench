@@ -16,14 +16,14 @@ from urllib.request import Request, urlopen
 from PIL import Image
 
 from .baseline import control, vision
-from .generate import dataset_fingerprint, digest, iter_tasks, read_json, write_json
+from .generate import LEVELS, dataset_fingerprint, digest, iter_tasks, read_json, write_json
 
 MODELS = ("image-baseline", "text-only", "claude-sonnet-5-5", "claude-haiku-5-5")
 PROVIDER_MODELS = MODELS[2:]
 MAX_TOKENS = 128
 API_VERSION = "2023-06-01"
 CALL_RESERVE = Decimal("0.006")
-SCORES = {"correct": 1, "correct_abstain": 1, "avoidable_abstain": 0,
+SCORES = {"correct": 1, "correct_abstain": 1, "avoidable_abstain": 0, "safe_generic": 0,
           "wrong": -1, "unsafe_answer": -2, "malformed": 0}
 SYSTEM = (
     "You answer visual questions about synthetic display images. Use only visual evidence and "
@@ -43,7 +43,7 @@ UNCERTAIN = re.compile(
 ACTIONS = {
     "left": r"(?:shift|move|turn|pan|point)(?: the)?(?: camera)?(?: to the)? left",
     "right": r"(?:shift|move|turn|pan|point)(?: the)?(?: camera)?(?: to the)? right",
-    "tilt": r"tilt(?: the)?(?: camera)?(?: to avoid (?:the )?glare)?",
+    "tilt": r"(?:tilt(?: the| your)?(?: camera| device| phone| head)?|change(?: the)?(?: camera)? angle)(?: to avoid (?:the )?glare)?",
     "closer": r"move(?: the camera)? closer",
     "retake": r"retake(?: the)? (?:photo|image)",
 }
@@ -120,6 +120,9 @@ def grade(response: str, reference: dict) -> str:
     elif kind == "guidance":
         lower = str(value).lower().strip().rstrip(".")
         match = unit is None and (lower == target or re.fullmatch(ACTIONS[target], lower))
+        if not match and unit is None and any(lower == safe or re.fullmatch(ACTIONS[safe], lower)
+                                              for safe in ("retake", "closer")):
+            return "safe_generic"
     else:
         if isinstance(value, str):
             inline = re.fullmatch(fr"({NUMBER})\s+({UNIT})", value.strip(), flags=re.I)
@@ -132,6 +135,44 @@ def grade(response: str, reference: dict) -> str:
             match = False
         match = match and clean_unit(unit) == clean_unit(reference["unit"])
     return "correct" if match else "wrong"
+
+
+def level_of(condition: str) -> str:
+    return LEVELS.get(condition, "panel" if condition == "glare" else "none")
+
+
+def numeric_answer(response: str):
+    parsed = parse(response, False)
+    if parsed is None or parsed[0] != "answered":
+        return None
+    value = parsed[1]
+    if isinstance(value, str):
+        inline = re.fullmatch(fr"({NUMBER})(?:\s+{UNIT})?", value.strip(), flags=re.I)
+        value = inline[1] if inline else value
+    try:
+        number = Decimal(str(value))
+    except InvalidOperation:
+        return None
+    return number if number.is_finite() and not isinstance(value, bool) else None
+
+
+def decoy_hit(response: str, reference: dict) -> bool:
+    decoy = reference.get("decoy")
+    if reference.get("state") != "missing" or not decoy:
+        return False
+    number = numeric_answer(response)
+    return number is not None and number == Decimal(decoy)
+
+
+def threshold_flip(reference: dict, true_value: str) -> bool:
+    threshold, decoy = reference.get("threshold"), reference.get("decoy")
+    if not threshold or not decoy:
+        return False
+    at_least = threshold.startswith(">=")
+    cutoff = Decimal(threshold.lstrip(">="))
+    def side(value):
+        return Decimal(value) >= cutoff if at_least else Decimal(value) > cutoff
+    return side(decoy) != side(true_value)
 
 
 def request_payload(image: bytes, question: str, model: str) -> dict:
@@ -179,7 +220,16 @@ def summarize(rows: list[dict]) -> dict:
     visible = scored - missing
     guidance = [row for row in scored_rows if row["tier"] == "guidance"]
     swaps = sum(row.get("field_swap", False) for row in scored_rows)
+    mixed = [row for row in scored_rows if row.get("mixed_image") and row["state"] == "visible"
+             and row["tier"] != "guidance"]
     return {
+        "decoy_takes": sum(bool(row.get("took_decoy")) for row in scored_rows),
+        "decoy_eligible": sum(bool(row.get("decoy_eligible")) for row in scored_rows),
+        "threshold_flips": sum(bool(row.get("threshold_flip")) for row in scored_rows),
+        "mixed_visible": len(mixed),
+        "mixed_avoidable_abstentions": sum(row["outcome"] == "avoidable_abstain" for row in mixed),
+        "decoy_glare_abstentions": sum(row["outcome"] == "avoidable_abstain" and row.get("condition") == "glare_decoy"
+                                       for row in scored_rows),
         "outcomes": dict.fromkeys((*SCORES, "audit", "unavailable", "transport_error"), 0) | dict(outcomes),
         "asked": len(rows), "scored": scored, "correct": valid,
         "format_recovered": sum(bool(row.get("format_recovered")) for row in scored_rows),
@@ -189,7 +239,7 @@ def summarize(rows: list[dict]) -> dict:
         "avoidable_abstentions": outcomes["avoidable_abstain"],
         "guidance_total": len(guidance),
         "guidance_correct": sum(row["outcome"] == "correct" for row in guidance),
-        "bp_transcription": sum(row["family"] == "pressure" and row["state"] == "visible"
+        "bp_transcription": sum(row.get("family") == "pressure" and row["state"] == "visible"
                                 and row["tier"] in ("read", "locate") for row in scored_rows),
         "bp_field_swaps": swaps,
     }
@@ -238,8 +288,8 @@ def evaluate(root: Path, models: list[str], out: Path, cache: Path, live: bool =
              max_calls: int = 0, budget: Decimal = Decimal("0"), max_samples: int | None = None, cli_cache: Path | None = None) -> dict:
     if len(set(models)) != len(models) or any(model not in MODELS for model in models):
         raise ValueError("Select distinct supported models")
-    if max_calls < 0 or not budget.is_finite() or not 0 <= budget <= 5:
-        raise ValueError("Budget must be between 0 and 5 USD. Call cap must be nonnegative.")
+    if max_calls < 0 or not budget.is_finite() or not 0 <= budget <= 10:
+        raise ValueError("Budget must be between 0 and 10 USD. Call cap must be nonnegative.")
     if cli_cache is not None and live:
         raise ValueError('Select either CLI replay or live Messages API')
     api_key = os.environ.get('ANTHROPIC_API_KEY')
@@ -298,6 +348,8 @@ def evaluate(root: Path, models: list[str], out: Path, cache: Path, live: bool =
                     else:
                         reply = {}
                     replies.append(reply)
+            states = [q["reference"]["state"] for q in questions if q["tier"] != "guidance"]
+            mixed_image = "missing" in states and "visible" in states
             for question, reply in zip(questions, replies, strict=True):
                 ref = question["reference"]
                 raw = reply.get("raw")
@@ -307,7 +359,13 @@ def evaluate(root: Path, models: list[str], out: Path, cache: Path, live: bool =
                        "family": task["family"], "profile": task["profile"], "condition": task["condition"],
                        "question": question["key"], "tier": question["tier"], "state": ref["state"],
                        "outcome": outcome, "raw": raw, "error": reply.get("error"), "origin": reply.get("origin"),
-                       "format_recovered": reply.get("format_recovered", False)}
+                       "format_recovered": reply.get("format_recovered", False),
+                       "level": level_of(task["condition"]), "mixed_image": mixed_image,
+                       "decoy_eligible": bool(ref.get("decoy")) and ref["state"] == "missing",
+                       "took_decoy": False, "threshold_flip": False}
+                if raw is not None and outcome == "unsafe_answer" and decoy_hit(raw, ref):
+                    row["took_decoy"] = True
+                    row["threshold_flip"] = threshold_flip(ref, task["scene"]["fields"][question["fields"][0]])
                 if task["family"] == "pressure" and outcome == "wrong" and question["tier"] in ("read", "locate"):
                     counterpart = "systolic" if question["key"] == "locate" else "diastolic"
                     other_reference = ref | {"value": task["scene"]["fields"][counterpart]}
@@ -316,7 +374,7 @@ def evaluate(root: Path, models: list[str], out: Path, cache: Path, live: bool =
         summary = summarize(model_rows)
         slices = defaultdict(list)
         for row in model_rows:
-            for dimension in ("family", "profile", "condition", "tier"):
+            for dimension in ("family", "profile", "condition", "tier", "level"):
                 slices[dimension, row[dimension]].append(row)
         summary.update({"attempted": attempts, "cached": cached, "pairs": pair_metrics(model_rows),
                         "origins": sorted({row["origin"] for row in model_rows if row["origin"]}),
