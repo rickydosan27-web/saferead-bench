@@ -289,7 +289,7 @@ def capture(scene: dict, profile: str, condition: str, block: int) -> tuple[Imag
     elif condition == "crop_right":
         dx = SIZE[0] - min(p[0] for q in evidence0.values() for p in q) + 3
     elif condition == "crop_digit":
-        first, second = (quad(base, box) for box in canonical_chars[target][:2])
+        first = quad(base, canonical_chars[target][0])
         # Frame edge just past the hidden digit's resampling spill; the next digit stays in frame.
         dx = -(max(p[0] for p in first) + SPILL + 0.25)
     homography = solve_homography(PANEL, pose(profile, dx))

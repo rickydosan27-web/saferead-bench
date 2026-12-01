@@ -111,6 +111,12 @@ class RendererV2Test(unittest.TestCase):
             else:
                 self.assertTrue(60 <= memory <= 260, scene)
 
+    def test_crop_digit_single_character_target(self):
+        _, task = make_sample(42, 2, "pharmacy", "phone", "crop_digit")
+        self.assertEqual(task["degradation"]["target"], "dose")
+        self.assertEqual(task["degradation"]["status"]["dose"], ["hidden"])
+        self.assertEqual(by_key(task)["dose"]["reference"]["state"], "missing")
+
     def test_dose_realism(self):
         for block in range(6):
             fields = new_scene(42, block, "pharmacy")["fields"]

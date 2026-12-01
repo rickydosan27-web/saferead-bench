@@ -16,12 +16,12 @@ Python 3.13 is the reference runtime. Install the single required dependency and
 
     python -m pip install -r requirements.txt
     python -m unittest discover -s tests -v
-    python -m saferead generate --seed 42 --n 54 --out out/tasks
+    python -m saferead generate --seed 42 --n 72 --out out/tasks
     python -m saferead validate out/tasks --ocr --out out/validation.json
     python -m saferead evaluate out/tasks --models image-baseline text-only --out out/evaluation.json
     python -m saferead report out/tasks --validation out/validation.json --evaluation out/evaluation.json --out out/report.html
 
-Use a fresh output directory for each generation. 54 images cover one full factorial block. Use 324 images for six complete blocks. Open the report in a browser. OCR is optional outside Docker. It uses system Tesseract or an installed tesserocr with TESSDATA_PREFIX set to the English model directory.
+Use a fresh output directory for each generation. 72 images cover one full factorial block (3 families × 3 cameras × 8 conditions). Use 432 images for six complete blocks. Open the report in a browser. OCR is optional outside Docker. It uses system Tesseract or an installed tesserocr with TESSDATA_PREFIX set to the English model directory.
 
 ### Run with Docker
 

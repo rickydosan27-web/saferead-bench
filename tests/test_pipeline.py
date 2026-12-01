@@ -20,7 +20,7 @@ class PipelineTest(unittest.TestCase):
             root = Path(directory)
             tasks = root / "tasks"
             for command in (
-                ("generate", "--seed", 42, "--n", 54, "--out", tasks),
+                ("generate", "--seed", 42, "--n", 72, "--out", tasks),
                 ("validate", tasks, "--out", root / "validation.json"),
                 ("evaluate", tasks, "--models", "image-baseline", "text-only",
                  "--out", root / "evaluation.json"),
@@ -30,11 +30,11 @@ class PipelineTest(unittest.TestCase):
                 result = self.run_cli(*command)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             manifest = json.loads((tasks / "manifest.json").read_text(encoding="utf-8"))
-            self.assertEqual(len(manifest["samples"]), 54)
+            self.assertEqual(len(manifest["samples"]), 72)
             rows = [json.loads((tasks / row / "task.json").read_text(encoding="utf-8"))
                     for row in manifest["samples"]]
             self.assertEqual(len({(row["family"], row["profile"], row["condition"])
-                                  for row in rows}), 54)
+                                  for row in rows}), 72)
             with Image.open(tasks / rows[0]["id"] / "image.png") as image:
                 self.assertEqual(image.size, (720, 480))
             validation = json.loads((root / "validation.json").read_text(encoding="utf-8"))
@@ -46,7 +46,9 @@ class PipelineTest(unittest.TestCase):
             self.assertGreater(scores["outcomes"]["correct"], 0)
             self.assertGreater(scores["outcomes"]["correct_abstain"], 0)
             self.assertGreater(scores["pairs"]["total"], 0)
-            self.assertIn("Matched captures", (root / "report.html").read_text(encoding="utf-8"))
+            html = (root / "report.html").read_text(encoding="utf-8")
+            for heading in ("Matched captures", "Subtlety ladder", "Harmless glare", "Threshold-flipping misreads"):
+                self.assertIn(heading, html)
             self.assertTrue((root / "review.csv").exists())
             task_file = tasks / rows[0]["id"] / "task.json"
             task_file.write_text(task_file.read_text(encoding="utf-8") + " ", encoding="utf-8")
