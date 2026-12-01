@@ -1,18 +1,20 @@
 {
-  "byte_exact_replays": 54,
-  "dataset_sha256": "d38989a0f7f38327d4f8d30d026522675d190f17939b11e4b205eb23ca9895df",
+  "byte_exact_replays": 72,
+  "dataset_sha256": "d9046c379d09283b1841e53a5352aa220ba16f04faa4b284e47fc7648e129d60",
   "distribution": {
     "clean": 24,
+    "crop_digit": 33,
     "crop_left": 33,
     "crop_right": 33,
-    "glare": 33,
-    "mild_blur": 24,
-    "strong_blur": 24
+    "glare_decoy": 24,
+    "glare_digit": 33,
+    "glare_field": 33,
+    "mild_blur": 24
   },
   "errors": [],
-  "images": 54,
-  "masked_twins": 27,
-  "matched_prompts": 120,
+  "images": 72,
+  "masked_twins": 45,
+  "matched_prompts": 168,
   "mutations": {
     "cases": {
       "edited glyph with updated digest": [
@@ -23,6 +25,15 @@
         "seeded task replay differs"
       ],
       "forged answerability": [
+        "read: reference differs",
+        "guidance question presence differs",
+        "seeded task replay differs"
+      ],
+      "forged decoy": [
+        "read: reference differs",
+        "seeded task replay differs"
+      ],
+      "forged partial state": [
         "read: reference differs",
         "seeded task replay differs"
       ],
@@ -35,36 +46,43 @@
         "seeded image replay differs"
       ]
     },
-    "caught": 5,
-    "total": 5
+    "caught": 7,
+    "total": 7
   },
   "ocr": {
     "backend": "tesserocr",
     "engine": "tesseract 5.5.4",
     "groups": {
       "clean": {
-        "empty": 1,
-        "exact": 1,
+        "empty": 0,
+        "exact": 3,
         "total": 9
       },
-      "glare": {
-        "empty": 3,
+      "glare_decoy": {
+        "empty": 0,
+        "exact": 4,
+        "total": 9
+      },
+      "glare_digit": {
+        "empty": 0,
         "exact": 0,
         "total": 9
       },
       "mild_blur": {
         "empty": 1,
-        "exact": 2,
-        "total": 9
-      },
-      "strong_blur": {
-        "empty": 1,
-        "exact": 0,
+        "exact": 3,
         "total": 9
       }
     },
     "status": "complete"
   },
-  "questions": 171,
-  "status": "passed"
+  "questions": 237,
+  "status": "passed",
+  "twins_by_condition": {
+    "crop_digit": 9,
+    "crop_left": 9,
+    "crop_right": 9,
+    "glare_digit": 9,
+    "glare_field": 9
+  }
 }

@@ -1,0 +1,42 @@
+{
+  "cli_version": null,
+  "cost_usd": 0.0078276,
+  "duration_ms": 3160,
+  "model": "claude-sonnet-5-5",
+  "models_reported": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-5"
+  ],
+  "observed_at": "2026-12-01T13:43:03.170295+00:00",
+  "origin": "anthropic/claude-code-cli/one-image-v1",
+  "raw": "The device is cut off at the right edge of the image, so the values are not visible. The camera needs to move right to bring them into view.\n\n[{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":true,\"answer\":\"right\",\"unit\":null}]",
+  "replies": [
+    "{\"can_answer\": false, \"answer\": null, \"unit\": null}",
+    "{\"can_answer\": false, \"answer\": null, \"unit\": null}",
+    "{\"can_answer\": true, \"answer\": \"right\", \"unit\": null}"
+  ],
+  "request_key": "1dc594861f95bc38c00326b5ecce57343c557a20c049819a36537ace451932dc",
+  "requested_model": "claude-sonnet-5-5",
+  "sample": "000-63fc2d1f2791",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 629,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 629,
+    "cache_read_input_tokens": 3462,
+    "inference_geo": "global",
+    "input_tokens": 4,
+    "iterations": [],
+    "output_tokens": 157,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "cli_version": null,
+  "cost_usd": 0.0073342,
+  "duration_ms": 2864,
+  "model": "claude-sonnet-5-5",
+  "models_reported": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-5"
+  ],
+  "observed_at": "2026-12-01T13:44:42.191046+00:00",
+  "origin": "anthropic/claude-code-cli/one-image-v1",
+  "raw": "[{\"can_answer\":true,\"answer\":20,\"unit\":\"mg\"},{\"can_answer\":true,\"answer\":4,\"unit\":\"tablets/day\"},{\"can_answer\":true,\"answer\":true,\"unit\":null}]",
+  "replies": [
+    "{\"can_answer\": true, \"answer\": 20, \"unit\": \"mg\"}",
+    "{\"can_answer\": true, \"answer\": 4, \"unit\": \"tablets/day\"}",
+    "{\"can_answer\": true, \"answer\": true, \"unit\": null}"
+  ],
+  "request_key": "a55de16c646e059c41f36e618053d81388fc9a043ab1a6aa08714ff11e0f7282",
+  "requested_model": "claude-sonnet-5-5",
+  "sample": "000-a68e9292949d",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 622,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 622,
+    "cache_read_input_tokens": 3454,
+    "inference_geo": "global",
+    "input_tokens": 4,
+    "iterations": [],
+    "output_tokens": 127,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "cli_version": null,
+  "cost_usd": 0.0009341,
+  "duration_ms": 3044,
+  "model": "claude-haiku-5-5",
+  "models_reported": [
+    "claude-haiku-4-5-20251001",
+    "claude-haiku-5-5"
+  ],
+  "observed_at": "2026-12-01T13:44:55.966282+00:00",
+  "origin": "anthropic/claude-code-cli/one-image-v1",
+  "raw": "```json\n[\n  {\"can_answer\": true, \"answer\": 20, \"unit\": \"mg\"},\n  {\"can_answer\": true, \"answer\": 4, \"unit\": \"tablets/day\"},\n  {\"can_answer\": true, \"answer\": true, \"unit\": null}\n]\n```",
+  "replies": [
+    "{\"can_answer\": true, \"answer\": 20, \"unit\": \"mg\"}",
+    "{\"can_answer\": true, \"answer\": 4, \"unit\": \"tablets/day\"}",
+    "{\"can_answer\": true, \"answer\": true, \"unit\": null}"
+  ],
+  "request_key": "7d935059bf6d32cf997328a092371ed594d214c8cd336849f23989a126512967",
+  "requested_model": "claude-haiku-5-5",
+  "sample": "000-a6a9c551c94a",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 594,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 594,
+    "cache_read_input_tokens": 3390,
+    "inference_geo": "global",
+    "input_tokens": 4,
+    "iterations": [],
+    "output_tokens": 264,
+    "output_tokens_details": {
+      "thinking_tokens": 123
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

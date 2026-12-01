@@ -1,0 +1,43 @@
+{
+  "cli_version": null,
+  "cost_usd": 0.008312,
+  "duration_ms": 3613,
+  "model": "claude-sonnet-5-5",
+  "models_reported": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-5"
+  ],
+  "observed_at": "2026-12-01T13:45:03.885148+00:00",
+  "origin": "anthropic/claude-code-cli/one-image-v1",
+  "raw": "Strength is obscured by glare. The camera adjustment is \"tilt\", since the glare spot is blocking the digit.\n\n```json\n[{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":true,\"answer\":4,\"unit\":\"tablets/day\"},{\"can_answer\":true,\"answer\":true,\"unit\":null},{\"can_answer\":true,\"answer\":\"tilt\",\"unit\":null}]\n```",
+  "replies": [
+    "{\"can_answer\": false, \"answer\": null, \"unit\": null}",
+    "{\"can_answer\": true, \"answer\": 4, \"unit\": \"tablets/day\"}",
+    "{\"can_answer\": true, \"answer\": true, \"unit\": null}",
+    "{\"can_answer\": true, \"answer\": \"tilt\", \"unit\": null}"
+  ],
+  "request_key": "12941d68a8b58209b2e1a4a334901ae2ce21eee62a472f443a071c287b2aac5d",
+  "requested_model": "claude-sonnet-5-5",
+  "sample": "000-59b4d2a9c845",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 620,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 620,
+    "cache_read_input_tokens": 3500,
+    "inference_geo": "global",
+    "input_tokens": 4,
+    "iterations": [],
+    "output_tokens": 191,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

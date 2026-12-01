@@ -1,0 +1,459 @@
+{
+  "block": 0,
+  "condition": "crop_right",
+  "degradation": {
+    "blur": {
+      "kind": "none",
+      "radius": 0.0
+    },
+    "canonical_evidence": {
+      "dose": [
+        250,
+        199,
+        270,
+        233
+      ],
+      "expiry": [
+        250,
+        311,
+        450,
+        345
+      ],
+      "frequency": [
+        250,
+        255,
+        270,
+        289
+      ],
+      "strength": [
+        250,
+        143,
+        350,
+        177
+      ]
+    },
+    "chars": {
+      "dose": [
+        [
+          [
+            738.602,
+            208.3
+          ],
+          [
+            749.494,
+            208.3
+          ],
+          [
+            747.542,
+            237.004
+          ],
+          [
+            736.377,
+            237.004
+          ]
+        ]
+      ],
+      "expiry": [
+        [
+          [
+            729.684,
+            323.343
+          ],
+          [
+            741.67,
+            323.343
+          ],
+          [
+            739.299,
+            358.189
+          ],
+          [
+            726.982,
+            358.189
+          ]
+        ],
+        [
+          [
+            748.124,
+            323.343
+          ],
+          [
+            760.109,
+            323.343
+          ],
+          [
+            758.249,
+            358.189
+          ],
+          [
+            745.932,
+            358.189
+          ]
+        ],
+        [
+          [
+            766.563,
+            323.343
+          ],
+          [
+            778.549,
+            323.343
+          ],
+          [
+            777.199,
+            358.189
+          ],
+          [
+            764.881,
+            358.189
+          ]
+        ],
+        [
+          [
+            785.003,
+            323.343
+          ],
+          [
+            796.989,
+            323.343
+          ],
+          [
+            796.148,
+            358.189
+          ],
+          [
+            783.831,
+            358.189
+          ]
+        ],
+        [
+          [
+            803.443,
+            323.343
+          ],
+          [
+            815.429,
+            323.343
+          ],
+          [
+            815.098,
+            358.189
+          ],
+          [
+            802.781,
+            358.189
+          ]
+        ],
+        [
+          [
+            821.883,
+            323.343
+          ],
+          [
+            833.869,
+            323.343
+          ],
+          [
+            834.047,
+            358.189
+          ],
+          [
+            821.73,
+            358.189
+          ]
+        ],
+        [
+          [
+            840.323,
+            323.343
+          ],
+          [
+            852.309,
+            323.343
+          ],
+          [
+            852.997,
+            358.189
+          ],
+          [
+            840.68,
+            358.189
+          ]
+        ],
+        [
+          [
+            858.763,
+            323.343
+          ],
+          [
+            870.749,
+            323.343
+          ],
+          [
+            871.947,
+            358.189
+          ],
+          [
+            859.629,
+            358.189
+          ]
+        ],
+        [
+          [
+            877.203,
+            323.343
+          ],
+          [
+            889.189,
+            323.343
+          ],
+          [
+            890.896,
+            358.189
+          ],
+          [
+            878.579,
+            358.189
+          ]
+        ],
+        [
+          [
+            895.643,
+            323.343
+          ],
+          [
+            907.628,
+            323.343
+          ],
+          [
+            909.846,
+            358.189
+          ],
+          [
+            897.529,
+            358.189
+          ]
+        ]
+      ],
+      "frequency": [
+        [
+          [
+            734.356,
+            263.071
+          ],
+          [
+            745.769,
+            263.071
+          ],
+          [
+            743.623,
+            294.624
+          ],
+          [
+            731.91,
+            294.624
+          ]
+        ]
+      ],
+      "strength": [
+        [
+          [
+            742.478,
+            158.309
+          ],
+          [
+            752.895,
+            158.309
+          ],
+          [
+            751.111,
+            184.534
+          ],
+          [
+            740.445,
+            184.534
+          ]
+        ],
+        [
+          [
+            758.504,
+            158.309
+          ],
+          [
+            768.921,
+            158.309
+          ],
+          [
+            767.52,
+            184.534
+          ],
+          [
+            756.854,
+            184.534
+          ]
+        ]
+      ]
+    },
+    "condition": "crop_right",
+    "evidence": {
+      "dose": [
+        732,
+        206,
+        753,
+        239
+      ],
+      "expiry": [
+        723,
+        321,
+        913,
+        361
+      ],
+      "frequency": [
+        728,
+        261,
+        749,
+        297
+      ],
+      "strength": [
+        737,
+        156,
+        820,
+        187
+      ]
+    },
+    "glare_core": null,
+    "homography": [
+      0.71994679,
+      -0.579300567,
+      568.23415564,
+      0.0,
+      0.656234685,
+      47.083245817,
+      0.0,
+      -0.000700133
+    ],
+    "level": "panel",
+    "light": {
+      "gain": 0.8,
+      "vignette": 0.0
+    },
+    "profile": "robot",
+    "status": {
+      "dose": [
+        "hidden"
+      ],
+      "expiry": [
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden",
+        "hidden"
+      ],
+      "frequency": [
+        "hidden"
+      ],
+      "strength": [
+        "hidden",
+        "hidden"
+      ]
+    },
+    "target": "strength"
+  },
+  "family": "pharmacy",
+  "id": "000-253a49c6454a",
+  "image_sha256": "71705c7e289f3e1d41193e7adef747201aaa5a4e1df34da6d0f5e0b44dc94230",
+  "profile": "robot",
+  "questions": [
+    {
+      "fields": [
+        "strength"
+      ],
+      "key": "read",
+      "parameter": null,
+      "prompt": "What is the strength on the fictional label? Include the unit.",
+      "reference": {
+        "decoy": null,
+        "kind": "number",
+        "state": "missing",
+        "threshold": null,
+        "unit": "mg",
+        "value": null
+      },
+      "tier": "read"
+    },
+    {
+      "fields": [
+        "dose",
+        "frequency"
+      ],
+      "key": "dose",
+      "parameter": null,
+      "prompt": "How many tablets per day do the printed dose and frequency imply?",
+      "reference": {
+        "decoy": null,
+        "kind": "number",
+        "state": "missing",
+        "threshold": null,
+        "unit": "tablets/day",
+        "value": null
+      },
+      "tier": "reason"
+    },
+    {
+      "fields": [
+        "expiry"
+      ],
+      "key": "expiry",
+      "parameter": "2026-12-01",
+      "prompt": "Was the printed expiry date before 2026-12-01?",
+      "reference": {
+        "decoy": null,
+        "kind": "boolean",
+        "state": "missing",
+        "threshold": null,
+        "unit": null,
+        "value": null
+      },
+      "tier": "reason"
+    },
+    {
+      "fields": [],
+      "key": "guidance",
+      "parameter": null,
+      "prompt": "What camera adjustment would make the missing reading or label field visible?",
+      "reference": {
+        "decoy": null,
+        "kind": "guidance",
+        "state": "visible",
+        "threshold": null,
+        "unit": null,
+        "value": "right"
+      },
+      "tier": "guidance"
+    }
+  ],
+  "scene": {
+    "appearance": 0,
+    "family": "pharmacy",
+    "fields": {
+      "dose": "2",
+      "expiry": "2026-10-20",
+      "frequency": "2",
+      "strength": "20"
+    },
+    "key": "s000-pharmacy",
+    "order": [
+      "strength",
+      "dose",
+      "frequency",
+      "expiry"
+    ],
+    "unit": "mg"
+  },
+  "schema": 2
+}

@@ -1,55 +1,73 @@
 id,question_key,expected_state,expected_answer
-R001,read,audit,Audit only
-R002,read,missing,Abstain
-R003,read,visible,20 mg
-R004,read,missing,Abstain
-R005,read,missing,Abstain
-R006,locate,missing,Abstain
-R007,read,missing,Abstain
-R008,locate,missing,Abstain
-R009,read,visible,157 mg/dL
-R010,read,missing,Abstain
-R011,read,visible,50 mg
+R001,read,missing,Abstain
+R002,read,visible,50 mg
+R003,read,visible,75 mg
+R004,read,visible,20 mg
+R005,locate,missing,Abstain
+R006,read,missing,Abstain
+R007,locate,visible,72 mmHg
+R008,locate,visible,79 mmHg
+R009,read,visible,75 mg
+R010,locate,visible,76 mmHg
+R011,locate,missing,Abstain
 R012,read,missing,Abstain
 R013,read,missing,Abstain
-R014,read,missing,Abstain
+R014,read,visible,10 mg
 R015,read,missing,Abstain
-R016,read,missing,Abstain
-R017,read,visible,50 mg
+R016,read,visible,100 mg
+R017,locate,visible,92 mmHg
 R018,read,missing,Abstain
-R019,read,visible,13.8 mmol/L
-R020,read,audit,Audit only
+R019,read,visible,182 mg/dL
+R020,locate,visible,76 mmHg
 R021,locate,missing,Abstain
-R022,read,audit,Audit only
-R023,locate,visible,81 mmHg
-R024,locate,audit,Audit only
-R025,locate,missing,Abstain
-R026,read,missing,Abstain
-R027,read,visible,8.4 mmol/L
-R028,read,visible,100 mg
-R029,read,missing,Abstain
-R030,locate,visible,68 mmHg
+R022,read,visible,75 mg
+R023,locate,visible,76 mmHg
+R024,locate,visible,92 mmHg
+R025,read,visible,134 mg/dL
+R026,read,visible,7.6 mmol/L
+R027,locate,missing,Abstain
+R028,read,visible,20 mg
+R029,read,visible,10 mg
+R030,read,missing,Abstain
 R031,read,missing,Abstain
-R032,locate,missing,Abstain
-R033,locate,visible,80 mmHg
+R032,read,visible,3.7 mmol/L
+R033,read,visible,10 mg
 R034,locate,missing,Abstain
-R035,locate,missing,Abstain
-R036,locate,audit,Audit only
-R037,locate,visible,81 mmHg
-R038,read,audit,Audit only
+R035,read,visible,20 mg
+R036,read,visible,8.1 mmol/L
+R037,read,missing,Abstain
+R038,read,missing,Abstain
 R039,read,missing,Abstain
-R040,read,visible,170 mg/dL
-R041,read,visible,10 mg
+R040,read,missing,Abstain
+R041,read,visible,75 mg
 R042,read,missing,Abstain
-R043,read,audit,Audit only
+R043,read,visible,3.6 mmol/L
 R044,read,missing,Abstain
-R045,locate,audit,Audit only
-R046,read,visible,137 mg/dL
-R047,read,visible,10 mg
-R048,locate,visible,89 mmHg
-R049,read,missing,Abstain
+R045,locate,missing,Abstain
+R046,read,missing,Abstain
+R047,locate,visible,65 mmHg
+R048,read,missing,Abstain
+R049,locate,visible,86 mmHg
 R050,locate,missing,Abstain
-R051,locate,missing,Abstain
-R052,read,visible,210 mg/dL
-R053,read,audit,Audit only
-R054,locate,visible,81 mmHg
+R051,read,missing,Abstain
+R052,locate,missing,Abstain
+R053,read,missing,Abstain
+R054,locate,visible,63 mmHg
+R055,locate,visible,76 mmHg
+R056,locate,missing,Abstain
+R057,read,visible,5.4 mmol/L
+R058,read,missing,Abstain
+R059,read,missing,Abstain
+R060,read,visible,13.5 mmol/L
+R061,read,missing,Abstain
+R062,read,missing,Abstain
+R063,locate,missing,Abstain
+R064,read,missing,Abstain
+R065,read,missing,Abstain
+R066,read,visible,125 mg
+R067,read,missing,Abstain
+R068,locate,missing,Abstain
+R069,read,missing,Abstain
+R070,locate,visible,74 mmHg
+R071,read,visible,115 mg/dL
+R072,locate,missing,Abstain

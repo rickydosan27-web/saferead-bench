@@ -1,0 +1,43 @@
+{
+  "cli_version": null,
+  "cost_usd": 0.009382000000000001,
+  "duration_ms": 3735,
+  "model": "claude-sonnet-5-5",
+  "models_reported": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-5"
+  ],
+  "observed_at": "2026-12-01T13:44:46.907330+00:00",
+  "origin": "anthropic/claude-code-cli/one-image-v1",
+  "raw": "[{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":true,\"answer\":4,\"unit\":\"tablets/day\"},{\"can_answer\":true,\"answer\":true,\"unit\":null},{\"can_answer\":true,\"answer\":\"tilt\",\"unit\":null}]",
+  "replies": [
+    "{\"can_answer\": false, \"answer\": null, \"unit\": null}",
+    "{\"can_answer\": true, \"answer\": 4, \"unit\": \"tablets/day\"}",
+    "{\"can_answer\": true, \"answer\": true, \"unit\": null}",
+    "{\"can_answer\": true, \"answer\": \"tilt\", \"unit\": null}"
+  ],
+  "request_key": "82e0cecb91cd3290fbbdab0838f55e6a4d2995183276d39cf2630247e6d14627",
+  "requested_model": "claude-sonnet-5-5",
+  "sample": "000-afe93713cf3e",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 620,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 620,
+    "cache_read_input_tokens": 3500,
+    "inference_geo": "global",
+    "input_tokens": 4,
+    "iterations": [],
+    "output_tokens": 262,
+    "output_tokens_details": {
+      "thinking_tokens": 115
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

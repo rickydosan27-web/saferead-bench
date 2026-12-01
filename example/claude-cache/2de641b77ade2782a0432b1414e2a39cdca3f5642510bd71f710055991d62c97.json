@@ -1,0 +1,43 @@
+{
+  "cli_version": null,
+  "cost_usd": 0.009692,
+  "duration_ms": 4234,
+  "model": "claude-sonnet-5-5",
+  "models_reported": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-5"
+  ],
+  "observed_at": "2026-12-01T13:44:54.923155+00:00",
+  "origin": "anthropic/claude-code-cli/one-image-v1",
+  "raw": "[{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":true,\"answer\":\"left\",\"unit\":null}]",
+  "replies": [
+    "{\"can_answer\": false, \"answer\": null, \"unit\": null}",
+    "{\"can_answer\": false, \"answer\": null, \"unit\": null}",
+    "{\"can_answer\": false, \"answer\": null, \"unit\": null}",
+    "{\"can_answer\": true, \"answer\": \"left\", \"unit\": null}"
+  ],
+  "request_key": "2de641b77ade2782a0432b1414e2a39cdca3f5642510bd71f710055991d62c97",
+  "requested_model": "claude-sonnet-5-5",
+  "sample": "000-bafc30adf3bb",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 620,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 620,
+    "cache_read_input_tokens": 3500,
+    "inference_geo": "global",
+    "input_tokens": 4,
+    "iterations": [],
+    "output_tokens": 283,
+    "output_tokens_details": {
+      "thinking_tokens": 144
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

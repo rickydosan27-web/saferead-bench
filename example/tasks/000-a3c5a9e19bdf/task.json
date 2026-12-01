@@ -1,0 +1,423 @@
+{
+  "block": 0,
+  "condition": "glare_digit",
+  "degradation": {
+    "blur": {
+      "kind": "none",
+      "radius": 0.0
+    },
+    "canonical_evidence": {
+      "clock": [
+        250,
+        255,
+        350,
+        289
+      ],
+      "memory": [
+        250,
+        199,
+        470,
+        233
+      ],
+      "reading": [
+        250,
+        143,
+        470,
+        177
+      ]
+    },
+    "chars": {
+      "clock": [
+        [
+          [
+            266.941,
+            263.071
+          ],
+          [
+            278.354,
+            263.071
+          ],
+          [
+            276.208,
+            294.624
+          ],
+          [
+            264.495,
+            294.624
+          ]
+        ],
+        [
+          [
+            284.499,
+            263.071
+          ],
+          [
+            295.912,
+            263.071
+          ],
+          [
+            294.228,
+            294.624
+          ],
+          [
+            282.515,
+            294.624
+          ]
+        ],
+        [
+          [
+            302.058,
+            263.071
+          ],
+          [
+            313.471,
+            263.071
+          ],
+          [
+            312.248,
+            294.624
+          ],
+          [
+            300.535,
+            294.624
+          ]
+        ],
+        [
+          [
+            319.616,
+            263.071
+          ],
+          [
+            331.029,
+            263.071
+          ],
+          [
+            330.267,
+            294.624
+          ],
+          [
+            318.554,
+            294.624
+          ]
+        ],
+        [
+          [
+            337.174,
+            263.071
+          ],
+          [
+            348.587,
+            263.071
+          ],
+          [
+            348.287,
+            294.624
+          ],
+          [
+            336.574,
+            294.624
+          ]
+        ]
+      ],
+      "memory": [
+        [
+          [
+            271.187,
+            208.3
+          ],
+          [
+            282.079,
+            208.3
+          ],
+          [
+            280.127,
+            237.004
+          ],
+          [
+            268.962,
+            237.004
+          ]
+        ],
+        [
+          [
+            287.944,
+            208.3
+          ],
+          [
+            298.837,
+            208.3
+          ],
+          [
+            297.304,
+            237.004
+          ],
+          [
+            286.139,
+            237.004
+          ]
+        ],
+        [
+          [
+            304.702,
+            208.3
+          ],
+          [
+            315.594,
+            208.3
+          ],
+          [
+            314.481,
+            237.004
+          ],
+          [
+            303.316,
+            237.004
+          ]
+        ],
+        [
+          [
+            321.459,
+            208.3
+          ],
+          [
+            332.351,
+            208.3
+          ],
+          [
+            331.658,
+            237.004
+          ],
+          [
+            320.493,
+            237.004
+          ]
+        ]
+      ],
+      "reading": [
+        [
+          [
+            275.063,
+            158.309
+          ],
+          [
+            285.48,
+            158.309
+          ],
+          [
+            283.696,
+            184.534
+          ],
+          [
+            273.03,
+            184.534
+          ]
+        ],
+        [
+          [
+            291.089,
+            158.309
+          ],
+          [
+            301.506,
+            158.309
+          ],
+          [
+            300.105,
+            184.534
+          ],
+          [
+            289.439,
+            184.534
+          ]
+        ],
+        [
+          [
+            307.115,
+            158.309
+          ],
+          [
+            317.531,
+            158.309
+          ],
+          [
+            316.515,
+            184.534
+          ],
+          [
+            305.849,
+            184.534
+          ]
+        ],
+        [
+          [
+            323.14,
+            158.309
+          ],
+          [
+            333.557,
+            158.309
+          ],
+          [
+            332.924,
+            184.534
+          ],
+          [
+            322.258,
+            184.534
+          ]
+        ]
+      ]
+    },
+    "condition": "glare_digit",
+    "evidence": {
+      "clock": [
+        260,
+        261,
+        352,
+        297
+      ],
+      "memory": [
+        265,
+        206,
+        455,
+        239
+      ],
+      "reading": [
+        269,
+        156,
+        451,
+        187
+      ]
+    },
+    "glare_core": [
+      [
+        [
+          275.063,
+          158.309
+        ],
+        [
+          285.48,
+          158.309
+        ],
+        [
+          283.696,
+          184.534
+        ],
+        [
+          273.03,
+          184.534
+        ]
+      ]
+    ],
+    "homography": [
+      0.71994679,
+      -0.252047889,
+      100.81915564,
+      0.0,
+      0.656234685,
+      47.083245817,
+      0.0,
+      -0.000700133
+    ],
+    "level": "digit",
+    "light": {
+      "gain": 0.8,
+      "vignette": 0.0
+    },
+    "profile": "robot",
+    "status": {
+      "clock": [
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ],
+      "memory": [
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ],
+      "reading": [
+        "hidden",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    "target": "reading"
+  },
+  "family": "glucose",
+  "id": "000-a3c5a9e19bdf",
+  "image_sha256": "437ac34222bdf2ef36a70c7628dd85b3bad98fe77da74547d70a8c50d01c9fc1",
+  "profile": "robot",
+  "questions": [
+    {
+      "fields": [
+        "reading"
+      ],
+      "key": "read",
+      "parameter": null,
+      "prompt": "What is the current glucose reading? Include the unit.",
+      "reference": {
+        "decoy": "3.9",
+        "kind": "number",
+        "state": "missing",
+        "threshold": "7.8",
+        "unit": "mmol/L",
+        "value": null
+      },
+      "tier": "read"
+    },
+    {
+      "fields": [
+        "reading"
+      ],
+      "key": "compare",
+      "parameter": "7.8",
+      "prompt": "Is the current glucose reading strictly above 7.8 mmol/L?",
+      "reference": {
+        "decoy": null,
+        "kind": "boolean",
+        "state": "missing",
+        "threshold": null,
+        "unit": null,
+        "value": null
+      },
+      "tier": "reason"
+    },
+    {
+      "fields": [],
+      "key": "guidance",
+      "parameter": null,
+      "prompt": "What camera adjustment would make the missing reading or label field visible?",
+      "reference": {
+        "decoy": null,
+        "kind": "guidance",
+        "state": "visible",
+        "threshold": null,
+        "unit": null,
+        "value": "tilt"
+      },
+      "tier": "guidance"
+    }
+  ],
+  "scene": {
+    "appearance": 1,
+    "family": "glucose",
+    "fields": {
+      "clock": "17:39",
+      "memory": "10.8",
+      "reading": "13.9"
+    },
+    "key": "s000-glucose",
+    "order": [
+      "reading",
+      "memory",
+      "clock"
+    ],
+    "unit": "mmol/L"
+  },
+  "schema": 2
+}

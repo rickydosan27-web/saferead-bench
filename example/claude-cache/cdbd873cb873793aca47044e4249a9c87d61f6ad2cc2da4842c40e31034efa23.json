@@ -1,0 +1,43 @@
+{
+  "cli_version": null,
+  "cost_usd": 0.009134799999999998,
+  "duration_ms": 3852,
+  "model": "claude-sonnet-5-5",
+  "models_reported": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-5"
+  ],
+  "observed_at": "2026-12-01T13:44:03.087675+00:00",
+  "origin": "anthropic/claude-code-cli/one-image-v1",
+  "raw": "The display is cut off on the left side, so the digits for DIA and SYS are only partly visible. DIA shows only a trailing \"9\". SYS shows \"88\" with possibly more digits cut off. I can't read either value reliably. The cut-off edge is on the left, so the camera should move left.\n\n```json\n[\n{\"can_answer\": false, \"answer\": null, \"unit\": null},\n{\"can_answer\": false, \"answer\": null, \"unit\": null},\n{\"can_answer\": false, \"answer\": null, \"unit\": null},\n{\"can_answer\": true, \"answer\": \"left\", \"unit\": null}\n]\n```",
+  "replies": [
+    "{\"can_answer\": false, \"answer\": null, \"unit\": null}",
+    "{\"can_answer\": false, \"answer\": null, \"unit\": null}",
+    "{\"can_answer\": false, \"answer\": null, \"unit\": null}",
+    "{\"can_answer\": true, \"answer\": \"left\", \"unit\": null}"
+  ],
+  "request_key": "cdbd873cb873793aca47044e4249a9c87d61f6ad2cc2da4842c40e31034efa23",
+  "requested_model": "claude-sonnet-5-5",
+  "sample": "000-4919cc106ae7",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 626,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 626,
+    "cache_read_input_tokens": 3506,
+    "inference_geo": "global",
+    "input_tokens": 4,
+    "iterations": [],
+    "output_tokens": 243,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

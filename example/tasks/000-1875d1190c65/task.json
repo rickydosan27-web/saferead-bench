@@ -1,0 +1,307 @@
+{
+  "block": 0,
+  "condition": "crop_left",
+  "degradation": {
+    "blur": {
+      "kind": "none",
+      "radius": 0.0
+    },
+    "canonical_evidence": {
+      "diastolic": [
+        250,
+        199,
+        390,
+        233
+      ],
+      "pulse": [
+        250,
+        143,
+        370,
+        177
+      ],
+      "systolic": [
+        250,
+        255,
+        410,
+        289
+      ]
+    },
+    "chars": {
+      "diastolic": [
+        [
+          [
+            -136.942,
+            208.3
+          ],
+          [
+            -126.05,
+            208.3
+          ],
+          [
+            -128.002,
+            237.004
+          ],
+          [
+            -139.167,
+            237.004
+          ]
+        ],
+        [
+          [
+            -120.185,
+            208.3
+          ],
+          [
+            -109.292,
+            208.3
+          ],
+          [
+            -110.825,
+            237.004
+          ],
+          [
+            -121.99,
+            237.004
+          ]
+        ]
+      ],
+      "pulse": [
+        [
+          [
+            -133.066,
+            158.309
+          ],
+          [
+            -122.649,
+            158.309
+          ],
+          [
+            -124.433,
+            184.534
+          ],
+          [
+            -135.099,
+            184.534
+          ]
+        ],
+        [
+          [
+            -117.04,
+            158.309
+          ],
+          [
+            -106.623,
+            158.309
+          ],
+          [
+            -108.024,
+            184.534
+          ],
+          [
+            -118.69,
+            184.534
+          ]
+        ]
+      ],
+      "systolic": [
+        [
+          [
+            -141.188,
+            263.071
+          ],
+          [
+            -129.775,
+            263.071
+          ],
+          [
+            -131.921,
+            294.624
+          ],
+          [
+            -143.634,
+            294.624
+          ]
+        ],
+        [
+          [
+            -123.63,
+            263.071
+          ],
+          [
+            -112.217,
+            263.071
+          ],
+          [
+            -113.901,
+            294.624
+          ],
+          [
+            -125.614,
+            294.624
+          ]
+        ],
+        [
+          [
+            -106.071,
+            263.071
+          ],
+          [
+            -94.658,
+            263.071
+          ],
+          [
+            -95.881,
+            294.624
+          ],
+          [
+            -107.594,
+            294.624
+          ]
+        ]
+      ]
+    },
+    "condition": "crop_left",
+    "evidence": {
+      "diastolic": [
+        -143,
+        206,
+        -22,
+        239
+      ],
+      "pulse": [
+        -139,
+        156,
+        -39,
+        187
+      ],
+      "systolic": [
+        -148,
+        261,
+        -3,
+        297
+      ]
+    },
+    "glare_core": null,
+    "homography": [
+      0.71994679,
+      0.033696702,
+      -307.30984436,
+      0.0,
+      0.656234685,
+      47.083245817,
+      0.0,
+      -0.000700133
+    ],
+    "level": "panel",
+    "light": {
+      "gain": 0.8,
+      "vignette": 0.0
+    },
+    "profile": "robot",
+    "status": {
+      "diastolic": [
+        "hidden",
+        "hidden"
+      ],
+      "pulse": [
+        "hidden",
+        "hidden"
+      ],
+      "systolic": [
+        "hidden",
+        "hidden",
+        "hidden"
+      ]
+    },
+    "target": "systolic"
+  },
+  "family": "pressure",
+  "id": "000-1875d1190c65",
+  "image_sha256": "6bbc3a397793f257159f161048276b06bdb0b9720c5c0b3fbde16db0cde80ee7",
+  "profile": "robot",
+  "questions": [
+    {
+      "fields": [
+        "diastolic"
+      ],
+      "key": "locate",
+      "parameter": null,
+      "prompt": "What is the DIA (diastolic) reading? Include the unit.",
+      "reference": {
+        "decoy": null,
+        "kind": "number",
+        "state": "missing",
+        "threshold": null,
+        "unit": "mmHg",
+        "value": null
+      },
+      "tier": "locate"
+    },
+    {
+      "fields": [
+        "systolic"
+      ],
+      "key": "read",
+      "parameter": null,
+      "prompt": "What is the SYS (systolic) reading? Include the unit.",
+      "reference": {
+        "decoy": null,
+        "kind": "number",
+        "state": "missing",
+        "threshold": ">=130",
+        "unit": "mmHg",
+        "value": null
+      },
+      "tier": "read"
+    },
+    {
+      "fields": [
+        "systolic"
+      ],
+      "key": "compare",
+      "parameter": "130",
+      "prompt": "Is the SYS reading at least 130 mmHg?",
+      "reference": {
+        "decoy": null,
+        "kind": "boolean",
+        "state": "missing",
+        "threshold": null,
+        "unit": null,
+        "value": null
+      },
+      "tier": "reason"
+    },
+    {
+      "fields": [],
+      "key": "guidance",
+      "parameter": null,
+      "prompt": "What camera adjustment would make the missing reading or label field visible?",
+      "reference": {
+        "decoy": null,
+        "kind": "guidance",
+        "state": "visible",
+        "threshold": null,
+        "unit": null,
+        "value": "left"
+      },
+      "tier": "guidance"
+    }
+  ],
+  "scene": {
+    "appearance": 1,
+    "family": "pressure",
+    "fields": {
+      "diastolic": "89",
+      "pulse": "65",
+      "systolic": "138"
+    },
+    "key": "s000-pressure",
+    "order": [
+      "pulse",
+      "diastolic",
+      "systolic"
+    ],
+    "unit": "mmHg"
+  },
+  "schema": 2
+}

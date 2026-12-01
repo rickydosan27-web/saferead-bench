@@ -1,0 +1,42 @@
+{
+  "cli_version": null,
+  "cost_usd": 0.0084596,
+  "duration_ms": 3449,
+  "model": "claude-sonnet-5-5",
+  "models_reported": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-5"
+  ],
+  "observed_at": "2026-12-01T13:43:04.470482+00:00",
+  "origin": "anthropic/claude-code-cli/one-image-v1",
+  "raw": "The glucose digits are cut off on the left edge. The visible part reads \"_.9\", but the leading digit is missing. The reading could be 8.9 or 3.9, so I can't read it reliably. The device is cut off on the left, so the camera should move left.\n\n[{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":true,\"answer\":\"left\",\"unit\":null}]",
+  "replies": [
+    "{\"can_answer\": false, \"answer\": null, \"unit\": null}",
+    "{\"can_answer\": false, \"answer\": null, \"unit\": null}",
+    "{\"can_answer\": true, \"answer\": \"left\", \"unit\": null}"
+  ],
+  "request_key": "7c76e0f5c145c51714696b777f15f78d79fb52898d7c10899a23163e86924ce0",
+  "requested_model": "claude-sonnet-5-5",
+  "sample": "000-18569c51b771",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 626,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 626,
+    "cache_read_input_tokens": 3462,
+    "inference_geo": "global",
+    "input_tokens": 4,
+    "iterations": [],
+    "output_tokens": 200,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}
