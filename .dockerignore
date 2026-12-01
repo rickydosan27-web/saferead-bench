@@ -1,0 +1,9 @@
+.git
+.venv
+out
+example
+submission
+__pycache__
+**/__pycache__
+.env
+.env.*
