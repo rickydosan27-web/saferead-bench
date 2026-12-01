@@ -23,4 +23,5 @@ jobs:
           name: judge-results
           path: judge-results
       - name: Require passing validation
-        run: grep -q '"status": "passed"' judge-results/*/validation.json
+        run: |
+          grep -q '"status": "passed"' judge-results/*/validation.json
