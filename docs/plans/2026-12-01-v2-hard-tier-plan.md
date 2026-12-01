@@ -55,9 +55,9 @@
 
 **Interfaces — Consumes:** Task 1. **Produces:**
 - constants `CONDITIONS`, `LEVELS` (dict condition → level, per Global Constraints), `BLOCK = 72`, `VERSION = 2`, `GLARE` unchanged, `MARKS` gains a 4th marker `((580, 379), (226, 196, 74))`.
-- `draw_digit` narrowed: all seven-segment ink, stroke width included (width 3), lies in x+4..x+16 of its 20 px cell → 8 px gap (6 px was eaten by glasses roll / robot keystone) between neighbouring digits. Text glyphs (pharmacy) are centred and fit the same band.
+- `draw_digit` narrowed: all seven-segment ink, stroke width included (width 3), fills pixel columns x+4..x+16 (continuous box x+4..x+17) of its 20 px cell → 7 px gap (6 px was eaten by glasses roll / robot keystone) between neighbouring digits. Text glyphs (pharmacy) are centred and fit the same band.
 - `target_field(family: str, block: int) -> str` — glucose `reading`; pressure `systolic` if block even else `diastolic`; pharmacy `("strength", "expiry", "dose")[block % 3]`.
-- `char_boxes(scene) -> dict[str, list[list[int]]]` — canonical **ink box** of value character i: `[FIELD_X + i*CELL_W + 4, y + 2, FIELD_X + i*CELL_W + 16, y + 32]`. A character counts as out of frame (hidden) only when ≥ `SPILL = 2` px beyond the edge; closer counts as partial.
+- `char_boxes(scene) -> dict[str, list[list[int]]]` — canonical **ink box** of value character i: `[FIELD_X + i*CELL_W + 4, y + 2, FIELD_X + i*CELL_W + 17, y + 32]`. A character counts as out of frame (hidden) only when ≥ `SPILL = 2` px beyond the edge; closer counts as partial.
 - `hidden_chars(scene, field, condition) -> list[int]` — `glare_digit`: `[3]` for `expiry`, else `[0]`; `glare_field`: all value indices; others `[]`.
 - `char_status(q, size, core_mask) -> str` in `{"hidden", "visible", "partial"}` (hidden = quad outside frame or every polygon pixel inside core; visible = inside frame and no core pixel; else partial).
 - `field_missing(statuses: list[str]) -> bool` — any status ≠ `visible`.

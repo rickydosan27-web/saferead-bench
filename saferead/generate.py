@@ -43,7 +43,7 @@ SYMBOLS = {
 }
 FIELD_X = 250
 CELL_W = 20
-INK_X0, INK_X1 = 4, 16
+INK_X0, INK_X1 = 4, 17  # pixel columns 4..16 inclusive: a 3 px stroke centred on 15 ends at 17
 ROW_Y = (143, 199, 255, 311)
 ROW_LABELS = {
     "reading": "GLUCOSE", "memory": "MEMORY", "clock": "TIME",

@@ -59,6 +59,13 @@ class ValidatorV2Test(unittest.TestCase):
             _, blob, task = sample("glucose", "glasses", "glare_digit")
         self.assertNotEqual(validate_sample(blob, task, 42), [])
 
+    def test_digit_glare_twins_across_blocks(self):
+        from saferead.validate import twin_matches
+        for block in range(6):
+            for family in ("glucose", "pressure"):
+                _, blob, task = sample(family, "phone", "glare_digit", block)
+                self.assertIs(twin_matches(blob, task), True, (block, family))
+
     def test_derive_independent(self):
         _, blob, task = sample("pressure", "phone", "glare_field")
         forged = deepcopy(task)
