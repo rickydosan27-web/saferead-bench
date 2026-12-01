@@ -1,0 +1,26 @@
+name: docker-judge
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build judge image
+        run: docker build -t saferead-bench .
+      - name: Run judge with networking disabled
+        run: docker run --network=none --name judge saferead-bench
+      - name: Copy results
+        if: always()
+        run: docker cp judge:/results ./judge-results || true
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: judge-results
+          path: judge-results
+      - name: Require passing validation
+        run: grep -q '"status": "passed"' judge-results/*/validation.json
