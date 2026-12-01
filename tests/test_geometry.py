@@ -41,6 +41,13 @@ class GeometryTest(unittest.TestCase):
         self.assertFalse(outside(straddle, size))
         self.assertEqual(len(quad(h, [0, 0, 4, 4])), 4)
 
+    def test_outside_margin(self):
+        h = solve_homography([(0, 0), (1, 0), (1, 1), (0, 1)], [(0, 0), (1, 0), (1, 1), (0, 1)])
+        near = quad(h, [-20, 10, -1, 20])
+        self.assertTrue(outside(near, (720, 480)))
+        self.assertFalse(outside(near, (720, 480), 2))
+        self.assertTrue(outside(quad(h, [-20, 10, -3, 20]), (720, 480), 2))
+
 
 if __name__ == "__main__":
     unittest.main()

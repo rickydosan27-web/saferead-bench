@@ -43,7 +43,7 @@ SYMBOLS = {
 }
 FIELD_X = 250
 CELL_W = 20
-INK_X0, INK_X1 = 3, 17
+INK_X0, INK_X1 = 4, 16
 ROW_Y = (143, 199, 255, 311)
 ROW_LABELS = {
     "reading": "GLUCOSE", "memory": "MEMORY", "clock": "TIME",
@@ -63,6 +63,8 @@ LIGHT = {"phone": {"vignette": 0.0, "gain": 1.0}, "glasses": {"vignette": 0.3, "
          "robot": {"vignette": 0.0, "gain": 0.8}}
 BLUR = {"phone": ("gaussian", 1.2), "glasses": ("motion", 2.0), "robot": ("defocus", 2.0)}
 THRESHOLDS = {("glucose", "mg/dL"): "140", ("glucose", "mmol/L"): "7.8"}
+CORE_DILATION = 5
+SPILL = 2  # px of resampling spill: closer to the frame edge than this counts as partial
 DECOY = re.compile(r"^\d+(\.\d+)?$|^\.\d+$")
 
 
@@ -131,9 +133,9 @@ def displayed(scene: dict, field: str) -> str:
 
 
 def draw_digit(draw: ImageDraw.ImageDraw, char: str, x: int, y: int) -> None:
-    # Ink (stroke width 3 included) stays inside x+3..x+17, leaving a 6 px gap between digits.
-    strokes = ((6, 1, 14, 1), (16, 3, 16, 12), (16, 15, 16, 24),
-               (6, 26, 14, 26), (4, 15, 4, 24), (4, 3, 4, 12), (6, 13, 14, 13))
+    # Ink (stroke width 3 included) stays inside x+4..x+16, leaving an 8 px gap between digits.
+    strokes = ((7, 1, 13, 1), (15, 3, 15, 12), (15, 15, 15, 24),
+               (7, 26, 13, 26), (5, 15, 5, 24), (5, 3, 5, 12), (7, 13, 13, 13))
     for name, (x1, y1, x2, y2) in zip("abcdefg", strokes):
         draw.line((x+x1, y+y1, x+x2, y+y2), fill=INK if name in SYMBOLS[char] else GHOST, width=3)
 
@@ -215,7 +217,7 @@ def count(mask: Image.Image) -> int:
 
 
 def char_status(q, size, core_mask) -> str:
-    if outside(q, size):
+    if outside(q, size, SPILL):
         return "hidden"
     poly = polygon_mask(q)
     total = count(poly)
@@ -288,7 +290,8 @@ def capture(scene: dict, profile: str, condition: str, block: int) -> tuple[Imag
         dx = SIZE[0] - min(p[0] for q in evidence0.values() for p in q) + 3
     elif condition == "crop_digit":
         first, second = (quad(base, box) for box in canonical_chars[target][:2])
-        dx = -(max(p[0] for p in first) + min(p[0] for p in second)) / 2
+        # Frame edge just past the hidden digit's resampling spill; the next digit stays in frame.
+        dx = -(max(p[0] for p in first) + SPILL + 0.25)
     homography = solve_homography(PANEL, pose(profile, dx))
     inverse = solve_homography(pose(profile, dx), PANEL)
     image = clean.transform(SIZE, Image.Transform.PERSPECTIVE, inverse, Image.Resampling.BICUBIC,
@@ -316,7 +319,8 @@ def capture(scene: dict, profile: str, condition: str, block: int) -> tuple[Imag
         draw = ImageDraw.Draw(core_mask)
         for q in core_quads:
             draw.polygon([tuple(p) for p in q], fill=255)
-        core_mask = core_mask.filter(ImageFilter.MaxFilter(5))
+        if CORE_DILATION >= 3:  # Pillow aborts the process on MaxFilter(1)
+            core_mask = core_mask.filter(ImageFilter.MaxFilter(CORE_DILATION))
         image.paste(GLARE, mask=core_mask)
     status = {f: [char_status(q, SIZE, core_mask) for q in qs] for f, qs in chars.items()}
     evidence = {f: bounds(quad(homography, box)) for f, box in text_boxes.items()}

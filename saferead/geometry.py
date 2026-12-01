@@ -45,7 +45,8 @@ def inside(q, size) -> bool:
     return all(0 <= x <= w and 0 <= y <= h for x, y in q)
 
 
-def outside(q, size) -> bool:
+def outside(q, size, margin: float = 0.0) -> bool:
+    """True when every corner lies at least `margin` px beyond one frame edge."""
     w, h = size
     xs, ys = [p[0] for p in q], [p[1] for p in q]
-    return max(xs) <= 0 or min(xs) >= w or max(ys) <= 0 or min(ys) >= h
+    return max(xs) <= -margin or min(xs) >= w + margin or max(ys) <= -margin or min(ys) >= h + margin
