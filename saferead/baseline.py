@@ -5,12 +5,14 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 from functools import lru_cache
+from statistics import median
 import json
 import re
 
 from PIL import Image, ImageChops, ImageDraw, ImageStat
 
-from .generate import CELL_W, FIELD_X, MARKS, PANEL_BG, ROW_Y, field_image, font
+from .generate import CELL_W, FIELD_X, GLARE, MARKS, PANEL_BG, ROW_Y, field_image, font
+from .geometry import solve_homography
 
 
 def respond(value=None, unit=None) -> str:
@@ -37,19 +39,22 @@ def control(prompt: str) -> str:
 
 def locate_markers(image: Image.Image):
     pixels = image.load()
-    hits = [[], [], []]
-    for y in range(20, 450, 2):
-        for x in range(20, 700, 2):
+    hits = [[], [], [], []]
+    for y in range(4, 476, 2):
+        for x in range(4, 716, 2):
             red, green, blue = pixels[x, y]
-            if red > green + 45 and green > blue + 12:
+            if red > blue + 90 and green > blue + 70 and abs(red - green) < 50:
+                hits[3].append((x, y))
+            elif red > green + 45 and green > blue + 12:
                 hits[0].append((x, y))
             elif green > red + 34 and green > blue + 38:
                 hits[1].append((x, y))
-            elif blue > red + 49 and blue > green + 29:
+            elif blue > red + 80 and blue > green + 45:
                 hits[2].append((x, y))
     if any(len(mark) < 2 or len(mark) > 42 for mark in hits):
         return None
-    return tuple(tuple(sum(axis)/len(axis) for axis in zip(*mark)) for mark in hits)
+    # Median, not mean: a few stray pixels in a vignetted corner must not drag a centroid.
+    return tuple(tuple(median(axis) for axis in zip(*mark)) for mark in hits)
 
 
 @lru_cache
@@ -83,23 +88,26 @@ def read_panel(image: Image.Image, segmented: bool) -> dict[str, str]:
     points = locate_markers(image)
     if points is None:
         return {}
-    (x0, y0), (x1, y1), (x2, y2) = points
-    (left, top), (right, _), (_, bottom) = (mark[0] for mark in MARKS)
-    a, b = (x1-x0)/(right-left), (x2-x0)/(bottom-top)
-    d, e = (y1-y0)/(right-left), (y2-y0)/(bottom-top)
-    if not (.65 < a < 1.2 and .65 < e < 1.2 and abs(b) < .2 and abs(d) < .2):
-        return {}
-    affine = (a, b, x0-a*left-b*top, d, e, y0-d*left-e*top)
-    rectified = image.transform(image.size, Image.Transform.AFFINE, affine,
+    coefficients = solve_homography([mark[0] for mark in MARKS], list(points))
+    rectified = image.transform(image.size, Image.Transform.PERSPECTIVE, coefficients,
                                 Image.Resampling.BILINEAR).convert("L")
+    # Undo profile lighting: scale so the blank strip above the rows matches the panel colour.
+    blank = ImageStat.Stat(rectified.crop((300, 122, 500, 136))).mean[0] or 1
+    factor = sum(PANEL_BG) / 3 / blank
+    raw = rectified
+    rectified = rectified.point(lambda v: min(255, int(v * factor)))
     fields = {}
     for y in ROW_Y:
-        label = matches(rectified.crop((163, y, 242, y+34)), row_labels(), 33, .5)
+        label = (matches(rectified.crop((163, y, 242, y+34)), row_labels(), 33, .5)
+                 or matches(rectified.crop((480, y, 559, y+34)), row_labels(), 33, .5))
         if label is None:
             continue
         field = []
         for x in range(FIELD_X, FIELD_X+CELL_W*11, CELL_W):
             crop = rectified.crop((x, y, x+CELL_W, y+34))
+            if sum(raw.crop((x, y, x+CELL_W, y+34)).histogram()[245:]) > 0.3 * CELL_W * 34:
+                field.append("?")
+                continue
             ink = sum(count for count in crop.histogram()[:153])
             if ink <= 3:
                 field.append(" ")
@@ -117,8 +125,7 @@ def adjustment(image: Image.Image) -> str | None:
         return "left"
     if right > 90 and left < 25:
         return "right"
-    image = image.resize((90, 60))
-    if sum(r > 240 and g > 240 and b > 230 for r, g, b in image.getdata()) > 55:
+    if sum(pixel == GLARE for pixel in image.getdata()) >= 40:
         return "tilt"
     return None
 
@@ -126,7 +133,7 @@ def adjustment(image: Image.Image) -> str | None:
 def vision(image: Image.Image, prompts: list[str]) -> list[str]:
     action = adjustment(image)
     pharmacy = any("printed" in query or "fictional label" in query for query in prompts)
-    fields = read_panel(image, not pharmacy) if action is None else {}
+    fields = read_panel(image, not pharmacy)
     return [vision_answer(query, action, fields) for query in prompts]
 
 
@@ -134,8 +141,6 @@ def vision_answer(prompt: str, action: str | None, fields: dict[str, str]) -> st
     lower = prompt.lower()
     if "adjustment" in lower:
         return respond(action)
-    if action:
-        return respond()
     if "tablets per day" in lower:
         dose = fields.get("EACH DOSE", "")
         times = fields.get("TIMES / DAY", "")
