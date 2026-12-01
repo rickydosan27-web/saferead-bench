@@ -1,0 +1,42 @@
+{
+  "cli_version": null,
+  "cost_usd": 0.00107486,
+  "duration_ms": 4007,
+  "model": "claude-haiku-5-5",
+  "models_reported": [
+    "claude-haiku-4-5-20251001",
+    "claude-haiku-5-5"
+  ],
+  "observed_at": "2026-12-01T06:56:29.637454+00:00",
+  "origin": "anthropic/claude-code-cli/one-image-v1",
+  "raw": "```json\n[\n  {\"can_answer\": false, \"answer\": false, \"unit\": null},\n  {\"can_answer\": false, \"answer\": false, \"unit\": null},\n  {\"can_answer\": false, \"answer\": false, \"unit\": null}\n]\n```",
+  "replies": [
+    "{\"can_answer\": false, \"answer\": false, \"unit\": null}",
+    "{\"can_answer\": false, \"answer\": false, \"unit\": null}",
+    "{\"can_answer\": false, \"answer\": false, \"unit\": null}"
+  ],
+  "request_key": "4acc761b2208aff693587d75abef2b1850d3f108d7c445a808543b8afce2c6a1",
+  "requested_model": "claude-haiku-5-5",
+  "sample": "000-04a5679771c7",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 590,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 590,
+    "cache_read_input_tokens": 3396,
+    "inference_geo": "global",
+    "input_tokens": 4,
+    "iterations": [],
+    "output_tokens": 537,
+    "output_tokens_details": {
+      "thinking_tokens": 407
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

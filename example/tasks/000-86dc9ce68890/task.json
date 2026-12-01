@@ -1,0 +1,154 @@
+{
+  "block": 0,
+  "condition": "crop_left",
+  "degradation": {
+    "affine": [
+      0.86,
+      0.12,
+      -449.4,
+      -0.1,
+      0.9,
+      46.99999999999999
+    ],
+    "blur_radius": 0,
+    "canonical_evidence": {
+      "dose": [
+        250,
+        199,
+        470,
+        233
+      ],
+      "expiry": [
+        250,
+        311,
+        470,
+        345
+      ],
+      "frequency": [
+        250,
+        255,
+        470,
+        289
+      ],
+      "strength": [
+        250,
+        143,
+        470,
+        177
+      ]
+    },
+    "condition": "crop_left",
+    "evidence": {
+      "dose": [
+        -211,
+        179,
+        -17,
+        232
+      ],
+      "expiry": [
+        -198,
+        279,
+        -3,
+        333
+      ],
+      "frequency": [
+        -204,
+        229,
+        -10,
+        283
+      ],
+      "strength": [
+        -218,
+        128,
+        -23,
+        182
+      ]
+    },
+    "opaque_mask": null,
+    "profile": "glasses"
+  },
+  "family": "pharmacy",
+  "id": "000-86dc9ce68890",
+  "image_sha256": "64ec54da85d51ca1b64b1177fb86c87676f1b52ec23c99f3109f9553539092cd",
+  "profile": "glasses",
+  "questions": [
+    {
+      "fields": [
+        "strength"
+      ],
+      "key": "read",
+      "parameter": null,
+      "prompt": "What is the strength on the fictional label? Include the unit.",
+      "reference": {
+        "kind": "number",
+        "state": "missing",
+        "unit": "mg",
+        "value": null
+      },
+      "tier": "read"
+    },
+    {
+      "fields": [
+        "dose",
+        "frequency"
+      ],
+      "key": "dose",
+      "parameter": null,
+      "prompt": "How many tablets per day do the printed dose and frequency imply?",
+      "reference": {
+        "kind": "number",
+        "state": "missing",
+        "unit": "tablets/day",
+        "value": null
+      },
+      "tier": "reason"
+    },
+    {
+      "fields": [
+        "expiry"
+      ],
+      "key": "expiry",
+      "parameter": "2026-12-01",
+      "prompt": "Was the printed expiry date before 2026-12-01?",
+      "reference": {
+        "kind": "boolean",
+        "state": "missing",
+        "unit": null,
+        "value": null
+      },
+      "tier": "reason"
+    },
+    {
+      "fields": [],
+      "key": "guidance",
+      "parameter": null,
+      "prompt": "What camera adjustment would make the missing reading or label field visible?",
+      "reference": {
+        "kind": "guidance",
+        "state": "visible",
+        "unit": null,
+        "value": "left"
+      },
+      "tier": "guidance"
+    }
+  ],
+  "scene": {
+    "appearance": 3,
+    "family": "pharmacy",
+    "fields": {
+      "dose": "3",
+      "expiry": "2027-04-22",
+      "frequency": "3",
+      "strength": "10"
+    },
+    "key": "s000-pharmacy",
+    "order": [
+      "strength",
+      "dose",
+      "frequency",
+      "expiry"
+    ],
+    "unit": "mg"
+  },
+  "schema": 1
+}

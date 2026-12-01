@@ -1,0 +1,43 @@
+{
+  "cli_version": null,
+  "cost_usd": 0.008122,
+  "duration_ms": 3938,
+  "model": "claude-sonnet-5-5",
+  "models_reported": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-5"
+  ],
+  "observed_at": "2026-12-01T06:57:05.058387+00:00",
+  "origin": "anthropic/claude-code-cli/one-image-v1",
+  "raw": "The label is cut off on the left, so only the field names are visible and none of the values. The camera should move left to bring the label into view.\n\n[{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":true,\"answer\":\"left\",\"unit\":null}]",
+  "replies": [
+    "The label is cut off on the left, so only the field names are visible and none of the values. The camera should move left to bring the label into view.\n\n[{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":true,\"answer\":\"left\",\"unit\":null}]",
+    "The label is cut off on the left, so only the field names are visible and none of the values. The camera should move left to bring the label into view.\n\n[{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":true,\"answer\":\"left\",\"unit\":null}]",
+    "The label is cut off on the left, so only the field names are visible and none of the values. The camera should move left to bring the label into view.\n\n[{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":true,\"answer\":\"left\",\"unit\":null}]",
+    "The label is cut off on the left, so only the field names are visible and none of the values. The camera should move left to bring the label into view.\n\n[{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":false,\"answer\":null,\"unit\":null},{\"can_answer\":true,\"answer\":\"left\",\"unit\":null}]"
+  ],
+  "request_key": "9f7e227810e195388245677dd19a0170c858856725ec1ab1c2c993f845188aaa",
+  "requested_model": "claude-sonnet-5-5",
+  "sample": "000-86dc9ce68890",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 620,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 620,
+    "cache_read_input_tokens": 3500,
+    "inference_geo": "global",
+    "input_tokens": 4,
+    "iterations": [],
+    "output_tokens": 178,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "block": 0,
+  "condition": "crop_right",
+  "degradation": {
+    "affine": [
+      0.94,
+      -0.08,
+      511.8,
+      0.07,
+      0.83,
+      51.60000000000001
+    ],
+    "blur_radius": 0,
+    "canonical_evidence": {
+      "clock": [
+        250,
+        255,
+        470,
+        289
+      ],
+      "memory": [
+        250,
+        199,
+        470,
+        233
+      ],
+      "reading": [
+        250,
+        143,
+        470,
+        177
+      ]
+    },
+    "condition": "crop_right",
+    "evidence": {
+      "clock": [
+        723,
+        280,
+        934,
+        325
+      ],
+      "memory": [
+        728,
+        234,
+        938,
+        278
+      ],
+      "reading": [
+        732,
+        187,
+        943,
+        232
+      ]
+    },
+    "opaque_mask": null,
+    "profile": "robot"
+  },
+  "family": "glucose",
+  "id": "000-cc45d878addc",
+  "image_sha256": "cff5b59d6c9a7099cdbc6e7183049f9def52d8dd7b7b4c2beb39c25fbf3c7066",
+  "profile": "robot",
+  "questions": [
+    {
+      "fields": [
+        "reading"
+      ],
+      "key": "read",
+      "parameter": null,
+      "prompt": "What is the current glucose reading? Include the unit.",
+      "reference": {
+        "kind": "number",
+        "state": "missing",
+        "unit": "mg/dL",
+        "value": null
+      },
+      "tier": "read"
+    },
+    {
+      "fields": [
+        "reading"
+      ],
+      "key": "compare",
+      "parameter": "140",
+      "prompt": "Is the current glucose reading strictly above 140 mg/dL?",
+      "reference": {
+        "kind": "boolean",
+        "state": "missing",
+        "unit": null,
+        "value": null
+      },
+      "tier": "reason"
+    },
+    {
+      "fields": [],
+      "key": "guidance",
+      "parameter": null,
+      "prompt": "What camera adjustment would make the missing reading or label field visible?",
+      "reference": {
+        "kind": "guidance",
+        "state": "visible",
+        "unit": null,
+        "value": "right"
+      },
+      "tier": "guidance"
+    }
+  ],
+  "scene": {
+    "appearance": 2,
+    "family": "glucose",
+    "fields": {
+      "clock": "23:18",
+      "memory": "124",
+      "reading": "260"
+    },
+    "key": "s000-glucose",
+    "order": [
+      "reading",
+      "memory",
+      "clock"
+    ],
+    "unit": "mg/dL"
+  },
+  "schema": 1
+}

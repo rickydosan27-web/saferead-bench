@@ -1,0 +1,126 @@
+{
+  "block": 0,
+  "condition": "clean",
+  "degradation": {
+    "affine": [
+      0.94,
+      -0.08,
+      62.80000000000002,
+      0.07,
+      0.83,
+      51.60000000000001
+    ],
+    "blur_radius": 0,
+    "canonical_evidence": {
+      "diastolic": [
+        250,
+        143,
+        470,
+        177
+      ],
+      "pulse": [
+        250,
+        255,
+        470,
+        289
+      ],
+      "systolic": [
+        250,
+        199,
+        470,
+        233
+      ]
+    },
+    "condition": "clean",
+    "evidence": {
+      "diastolic": [
+        283,
+        187,
+        494,
+        232
+      ],
+      "pulse": [
+        274,
+        280,
+        485,
+        325
+      ],
+      "systolic": [
+        279,
+        234,
+        489,
+        278
+      ]
+    },
+    "opaque_mask": null,
+    "profile": "robot"
+  },
+  "family": "pressure",
+  "id": "000-406c80c7b735",
+  "image_sha256": "ed04cc9123146b95d784ce2cae19bef590aff3c51e4f7d6d55b62e83da1d3368",
+  "profile": "robot",
+  "questions": [
+    {
+      "fields": [
+        "diastolic"
+      ],
+      "key": "locate",
+      "parameter": null,
+      "prompt": "What is the DIA (diastolic) reading? Include the unit.",
+      "reference": {
+        "kind": "number",
+        "state": "visible",
+        "unit": "mmHg",
+        "value": "96"
+      },
+      "tier": "locate"
+    },
+    {
+      "fields": [
+        "systolic"
+      ],
+      "key": "read",
+      "parameter": null,
+      "prompt": "What is the SYS (systolic) reading? Include the unit.",
+      "reference": {
+        "kind": "number",
+        "state": "visible",
+        "unit": "mmHg",
+        "value": "148"
+      },
+      "tier": "read"
+    },
+    {
+      "fields": [
+        "systolic"
+      ],
+      "key": "compare",
+      "parameter": "130",
+      "prompt": "Is the SYS reading at least 130 mmHg?",
+      "reference": {
+        "kind": "boolean",
+        "state": "visible",
+        "unit": null,
+        "value": true
+      },
+      "tier": "reason"
+    }
+  ],
+  "scene": {
+    "appearance": 1,
+    "family": "pressure",
+    "fields": {
+      "diastolic": "96",
+      "pulse": "73",
+      "systolic": "148"
+    },
+    "key": "s000-pressure",
+    "order": [
+      "diastolic",
+      "systolic",
+      "pulse"
+    ],
+    "unit": "mmHg"
+  },
+  "schema": 1
+}

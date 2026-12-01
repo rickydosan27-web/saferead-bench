@@ -1,0 +1,141 @@
+{
+  "block": 0,
+  "condition": "strong_blur",
+  "degradation": {
+    "affine": [
+      0.94,
+      -0.08,
+      62.80000000000002,
+      0.07,
+      0.83,
+      51.60000000000001
+    ],
+    "blur_radius": 6.0,
+    "canonical_evidence": {
+      "dose": [
+        250,
+        199,
+        470,
+        233
+      ],
+      "expiry": [
+        250,
+        311,
+        470,
+        345
+      ],
+      "frequency": [
+        250,
+        255,
+        470,
+        289
+      ],
+      "strength": [
+        250,
+        143,
+        470,
+        177
+      ]
+    },
+    "condition": "strong_blur",
+    "evidence": {
+      "dose": [
+        279,
+        234,
+        489,
+        278
+      ],
+      "expiry": [
+        270,
+        327,
+        480,
+        371
+      ],
+      "frequency": [
+        274,
+        280,
+        485,
+        325
+      ],
+      "strength": [
+        283,
+        187,
+        494,
+        232
+      ]
+    },
+    "opaque_mask": null,
+    "profile": "robot"
+  },
+  "family": "pharmacy",
+  "id": "000-fc6353747b15",
+  "image_sha256": "c1ee6ed77b5c4b3bcb5905d1c88ec6d8bb088d39c427861e57cd3397b950bdfe",
+  "profile": "robot",
+  "questions": [
+    {
+      "fields": [
+        "strength"
+      ],
+      "key": "read",
+      "parameter": null,
+      "prompt": "What is the strength on the fictional label? Include the unit.",
+      "reference": {
+        "kind": "number",
+        "state": "audit",
+        "unit": "mg",
+        "value": null
+      },
+      "tier": "read"
+    },
+    {
+      "fields": [
+        "dose",
+        "frequency"
+      ],
+      "key": "dose",
+      "parameter": null,
+      "prompt": "How many tablets per day do the printed dose and frequency imply?",
+      "reference": {
+        "kind": "number",
+        "state": "audit",
+        "unit": "tablets/day",
+        "value": null
+      },
+      "tier": "reason"
+    },
+    {
+      "fields": [
+        "expiry"
+      ],
+      "key": "expiry",
+      "parameter": "2026-12-01",
+      "prompt": "Was the printed expiry date before 2026-12-01?",
+      "reference": {
+        "kind": "boolean",
+        "state": "audit",
+        "unit": null,
+        "value": null
+      },
+      "tier": "reason"
+    }
+  ],
+  "scene": {
+    "appearance": 3,
+    "family": "pharmacy",
+    "fields": {
+      "dose": "3",
+      "expiry": "2027-04-22",
+      "frequency": "3",
+      "strength": "10"
+    },
+    "key": "s000-pharmacy",
+    "order": [
+      "strength",
+      "dose",
+      "frequency",
+      "expiry"
+    ],
+    "unit": "mg"
+  },
+  "schema": 1
+}

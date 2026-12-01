@@ -26,13 +26,13 @@ The keyless text control never sees the image. The keyless image baseline is tem
 
 The two paid evaluators are Claude Sonnet 5.5 and Claude Haiku 5.5. Measured replies use the official Claude CLI in a read-only isolated image directory, low effort, two turns and one image per request. Each request contains the image's questions in order. Auxiliary uses reported by the CLI remain in provenance; the requested model must appear in the model-usage record. A separate Anthropic Messages transport sends one question per request and has a different cache identity. It is kept for portable live runs. [Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) · [Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview)
 
-Cache identity binds the image digest, exact prompt, requested model, transport and request settings. Raw replies and provider-reported cost are retained without secrets. The CLI rolling guard includes prior cost and reserves US$0.04 per pending request. The probe consumed approximately US$0.015. The full cohort reserves a combined ceiling below US$5 including that probe.
+Cache identity binds the image digest, exact prompt, requested model, transport and request settings. Raw replies and provider-reported cost are retained without secrets. The CLI rolling guard includes prior cost and reserves US$0.04 per pending request. The probe consumed approximately US$0.015. The collector used a rolling client-side estimate with headroom below US$5. Provider-side billing is separate from that estimate.
 
 ## Tools and models
 
-- Python 3.13.15, Pillow 12.3.0, Python standard library and unittest for generation and validation. Aileron embedded in Pillow is provided under the SIL Open Font License. The device faces and LCD strokes are generated, not downloaded.
+- Python 3.13.15, Pillow 12.3.0, Python standard library and unittest for generation and validation. The renderer uses the Aileron subset embedded in Pillow. Dot Colon designates Aileron as No Rights Reserved. [Aileron typeface](https://dotcolon.net/fonts/aileron/) The device faces and LCD strokes are generated, not downloaded.
 - Tesseract 5.5.4 via tesserocr 2.13.0 on Windows and Tesseract CLI in the Debian judge image. The English language model is tessdata_fast 4.1.0. OCR is only an independent diagnostic.
-- Official Claude CLI, Claude Sonnet 5.5 and Claude Haiku 5.5 for the measured local cohort. Anthropic Messages API is the portable alternative.
+- Official Claude CLI 2.1.233, Claude Sonnet 5.5 and Claude Haiku 5.5 for the measured local cohort. Anthropic Messages API is the portable alternative.
 - HTML and CSS for report and reviewer views. Microsoft Edge headless for visual checks. python-pptx and Microsoft PowerPoint for the template deck and PDF. Pillow, Windows SAPI and FFmpeg for the walkthrough.
 - Claude prepared the original plan and Codex implemented, reviewed and verified the deliverables. No previous wa’ify application code or data is used.
 

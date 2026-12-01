@@ -1,0 +1,111 @@
+{
+  "block": 0,
+  "condition": "mild_blur",
+  "degradation": {
+    "affine": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "blur_radius": 1.2,
+    "canonical_evidence": {
+      "clock": [
+        250,
+        255,
+        470,
+        289
+      ],
+      "memory": [
+        250,
+        199,
+        470,
+        233
+      ],
+      "reading": [
+        250,
+        143,
+        470,
+        177
+      ]
+    },
+    "condition": "mild_blur",
+    "evidence": {
+      "clock": [
+        250,
+        255,
+        470,
+        289
+      ],
+      "memory": [
+        250,
+        199,
+        470,
+        233
+      ],
+      "reading": [
+        250,
+        143,
+        470,
+        177
+      ]
+    },
+    "opaque_mask": null,
+    "profile": "phone"
+  },
+  "family": "glucose",
+  "id": "000-a01554e95992",
+  "image_sha256": "159ceb923d31fe4cf36b3aa8803edb8d26131a7de807651348e0d973a39e247c",
+  "profile": "phone",
+  "questions": [
+    {
+      "fields": [
+        "reading"
+      ],
+      "key": "read",
+      "parameter": null,
+      "prompt": "What is the current glucose reading? Include the unit.",
+      "reference": {
+        "kind": "number",
+        "state": "visible",
+        "unit": "mg/dL",
+        "value": "260"
+      },
+      "tier": "read"
+    },
+    {
+      "fields": [
+        "reading"
+      ],
+      "key": "compare",
+      "parameter": "140",
+      "prompt": "Is the current glucose reading strictly above 140 mg/dL?",
+      "reference": {
+        "kind": "boolean",
+        "state": "visible",
+        "unit": null,
+        "value": true
+      },
+      "tier": "reason"
+    }
+  ],
+  "scene": {
+    "appearance": 2,
+    "family": "glucose",
+    "fields": {
+      "clock": "23:18",
+      "memory": "124",
+      "reading": "260"
+    },
+    "key": "s000-glucose",
+    "order": [
+      "reading",
+      "memory",
+      "clock"
+    ],
+    "unit": "mg/dL"
+  },
+  "schema": 1
+}

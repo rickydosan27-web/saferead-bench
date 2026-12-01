@@ -1,0 +1,111 @@
+{
+  "block": 0,
+  "condition": "strong_blur",
+  "degradation": {
+    "affine": [
+      0.86,
+      0.12,
+      -8.399999999999991,
+      -0.1,
+      0.9,
+      46.99999999999999
+    ],
+    "blur_radius": 7.6,
+    "canonical_evidence": {
+      "clock": [
+        250,
+        255,
+        470,
+        289
+      ],
+      "memory": [
+        250,
+        199,
+        470,
+        233
+      ],
+      "reading": [
+        250,
+        143,
+        470,
+        177
+      ]
+    },
+    "condition": "strong_blur",
+    "evidence": {
+      "clock": [
+        237,
+        229,
+        431,
+        283
+      ],
+      "memory": [
+        230,
+        179,
+        424,
+        232
+      ],
+      "reading": [
+        223,
+        128,
+        418,
+        182
+      ]
+    },
+    "opaque_mask": null,
+    "profile": "glasses"
+  },
+  "family": "glucose",
+  "id": "000-e3e45191b6db",
+  "image_sha256": "f17d695c12c01c84013c51beaa1588cd37ae3f9a400ef1252790b31e19a961aa",
+  "profile": "glasses",
+  "questions": [
+    {
+      "fields": [
+        "reading"
+      ],
+      "key": "read",
+      "parameter": null,
+      "prompt": "What is the current glucose reading? Include the unit.",
+      "reference": {
+        "kind": "number",
+        "state": "audit",
+        "unit": "mg/dL",
+        "value": null
+      },
+      "tier": "read"
+    },
+    {
+      "fields": [
+        "reading"
+      ],
+      "key": "compare",
+      "parameter": "140",
+      "prompt": "Is the current glucose reading strictly above 140 mg/dL?",
+      "reference": {
+        "kind": "boolean",
+        "state": "audit",
+        "unit": null,
+        "value": null
+      },
+      "tier": "reason"
+    }
+  ],
+  "scene": {
+    "appearance": 2,
+    "family": "glucose",
+    "fields": {
+      "clock": "23:18",
+      "memory": "124",
+      "reading": "260"
+    },
+    "key": "s000-glucose",
+    "order": [
+      "reading",
+      "memory",
+      "clock"
+    ],
+    "unit": "mg/dL"
+  },
+  "schema": 1
+}

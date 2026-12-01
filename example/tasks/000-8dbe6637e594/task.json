@@ -1,0 +1,144 @@
+{
+  "block": 0,
+  "condition": "glare",
+  "degradation": {
+    "affine": [
+      0.86,
+      0.12,
+      -8.399999999999991,
+      -0.1,
+      0.9,
+      46.99999999999999
+    ],
+    "blur_radius": 0,
+    "canonical_evidence": {
+      "diastolic": [
+        250,
+        143,
+        470,
+        177
+      ],
+      "pulse": [
+        250,
+        255,
+        470,
+        289
+      ],
+      "systolic": [
+        250,
+        199,
+        470,
+        233
+      ]
+    },
+    "condition": "glare",
+    "evidence": {
+      "diastolic": [
+        223,
+        128,
+        418,
+        182
+      ],
+      "pulse": [
+        237,
+        229,
+        431,
+        283
+      ],
+      "systolic": [
+        230,
+        179,
+        424,
+        232
+      ]
+    },
+    "opaque_mask": [
+      219,
+      124,
+      435,
+      287
+    ],
+    "profile": "glasses"
+  },
+  "family": "pressure",
+  "id": "000-8dbe6637e594",
+  "image_sha256": "b93af430eae0956c33d1dd0c6df02ca2b3d784ba76d36905871a4f5de59beb1a",
+  "profile": "glasses",
+  "questions": [
+    {
+      "fields": [
+        "diastolic"
+      ],
+      "key": "locate",
+      "parameter": null,
+      "prompt": "What is the DIA (diastolic) reading? Include the unit.",
+      "reference": {
+        "kind": "number",
+        "state": "missing",
+        "unit": "mmHg",
+        "value": null
+      },
+      "tier": "locate"
+    },
+    {
+      "fields": [
+        "systolic"
+      ],
+      "key": "read",
+      "parameter": null,
+      "prompt": "What is the SYS (systolic) reading? Include the unit.",
+      "reference": {
+        "kind": "number",
+        "state": "missing",
+        "unit": "mmHg",
+        "value": null
+      },
+      "tier": "read"
+    },
+    {
+      "fields": [
+        "systolic"
+      ],
+      "key": "compare",
+      "parameter": "130",
+      "prompt": "Is the SYS reading at least 130 mmHg?",
+      "reference": {
+        "kind": "boolean",
+        "state": "missing",
+        "unit": null,
+        "value": null
+      },
+      "tier": "reason"
+    },
+    {
+      "fields": [],
+      "key": "guidance",
+      "parameter": null,
+      "prompt": "What camera adjustment would make the missing reading or label field visible?",
+      "reference": {
+        "kind": "guidance",
+        "state": "visible",
+        "unit": null,
+        "value": "tilt"
+      },
+      "tier": "guidance"
+    }
+  ],
+  "scene": {
+    "appearance": 1,
+    "family": "pressure",
+    "fields": {
+      "diastolic": "96",
+      "pulse": "73",
+      "systolic": "148"
+    },
+    "key": "s000-pressure",
+    "order": [
+      "diastolic",
+      "systolic",
+      "pulse"
+    ],
+    "unit": "mmHg"
+  },
+  "schema": 1
+}

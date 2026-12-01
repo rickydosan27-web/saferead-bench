@@ -6,6 +6,7 @@ An Innodata Track 2 visual task factory for photo-based assistance with glucose 
 
 - [Sample report](example/report.html) with 54 matched images, live Claude replies and two local controls.
 - [Validation](example/validation.json) and [raw grading rows](example/evaluation.json).
+- [Full evaluation findings](docs/RESULTS.md) and [full evidence ZIP](submission/SafeRead%20Bench%20-%20Full%20evidence.zip).
 - [Blind holdout review](example/review.html) with a blank CSV and a separate key.
 - [Technical explanation](docs/TECHNICAL.md) and [submission package](submission/).
 

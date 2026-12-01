@@ -1,0 +1,70 @@
+{
+  "byte_exact_replays": 54,
+  "dataset_sha256": "d38989a0f7f38327d4f8d30d026522675d190f17939b11e4b205eb23ca9895df",
+  "distribution": {
+    "clean": 24,
+    "crop_left": 33,
+    "crop_right": 33,
+    "glare": 33,
+    "mild_blur": 24,
+    "strong_blur": 24
+  },
+  "errors": [],
+  "images": 54,
+  "masked_twins": 27,
+  "matched_prompts": 120,
+  "mutations": {
+    "cases": {
+      "edited glyph with updated digest": [
+        "seeded image replay differs"
+      ],
+      "forged answer": [
+        "read: reference differs",
+        "seeded task replay differs"
+      ],
+      "forged answerability": [
+        "read: reference differs",
+        "seeded task replay differs"
+      ],
+      "missing unit": [
+        "read: reference differs",
+        "seeded task replay differs"
+      ],
+      "swapped image": [
+        "image digest differs",
+        "seeded image replay differs"
+      ]
+    },
+    "caught": 5,
+    "total": 5
+  },
+  "ocr": {
+    "backend": "tesserocr",
+    "engine": "tesseract 5.5.4",
+    "groups": {
+      "clean": {
+        "empty": 1,
+        "exact": 1,
+        "total": 9
+      },
+      "glare": {
+        "empty": 3,
+        "exact": 0,
+        "total": 9
+      },
+      "mild_blur": {
+        "empty": 1,
+        "exact": 2,
+        "total": 9
+      },
+      "strong_blur": {
+        "empty": 1,
+        "exact": 0,
+        "total": 9
+      }
+    },
+    "status": "complete"
+  },
+  "questions": 171,
+  "status": "passed"
+}
