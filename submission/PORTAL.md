@@ -28,6 +28,7 @@ Python 3.13 and Pillow only for generation (pure-Python homography for phone, gl
 
 ## Links and upload
 
-- GitHub: https://github.com/rickydosan27-web/saferead-bench (public after release)
-- Demo video: attach the Walkthrough MP4 from the v2.0 release, or upload it to a video host with viewer access.
-- Deck: upload "SafeRead Bench - Innodata.pdf" (11 pages, under 1 MB).
+- GitHub: https://github.com/rickydosan27-web/saferead-bench
+- Demo video: https://github.com/rickydosan27-web/saferead-bench/releases/download/v2.0/SafeRead.Bench.-.Walkthrough.mp4 (or upload the same MP4 to YouTube as unlisted if the portal needs a streaming link)
+- Deck: upload `submission/SafeRead Bench - Innodata.pdf` (11 pages, under 1 MB).
+- Evidence: https://github.com/rickydosan27-web/saferead-bench/releases/tag/v2.0
