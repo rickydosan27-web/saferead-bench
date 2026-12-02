@@ -58,7 +58,7 @@ Corpus: seed 42, 432 images (6 blocks × 3 families × 3 camera profiles × 8 co
 - The set of exact glare-colour pixels equals the declared glare core in every image.
 - 7/7 deliberate corruptions detected (forged answer, swapped image, edited glyph, missing unit, forged answerability, forged partial state, forged decoy).
 - Tesseract diagnostic on 36 crops: exact on 3/9 clean, 3/9 mild blur, 4/9 harmless glare, 0/9 digit glare. The seven-segment font defeats Tesseract, so OCR is a diagnostic, not ground truth.
-- Docker: GitHub Actions builds the image and runs generation, validation, the keyless evaluation and the report with networking disabled (`.github/workflows/docker.yml`).
+- Docker: GitHub Actions builds the image and runs generation, validation, the keyless evaluation and the report with networking disabled (`.github/workflows/docker.yml`). Green on commit b91716c: https://github.com/rickydosan27-web/saferead-bench/actions/runs/46868732695.
 - Human review: one clinician (the entrant) labels the 72-image blind sheet; agreement is reported here when complete.
 
 ## v1 run (Codex, 1 Dec 2026), regraded

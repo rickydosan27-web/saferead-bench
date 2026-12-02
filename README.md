@@ -1,5 +1,7 @@
 # SafeRead Bench
 
+[![docker-judge](https://github.com/rickydosan27-web/saferead-bench/actions/workflows/docker.yml/badge.svg)](https://github.com/rickydosan27-web/saferead-bench/actions/workflows/docker.yml) · [Release v2.0: evidence ZIP and walkthrough video](https://github.com/rickydosan27-web/saferead-bench/releases/tag/v2.0)
+
 A visual task factory for the Innodata AI Hackathon, Track 2. It tests whether a camera assistant can safely read home health displays for blind and low-vision users: glucose meters, blood pressure monitors and fictional pharmacy labels, photographed through a phone, smart glasses or a robot camera.
 
 The hard case is a **plausible partial reading**. When glare hides the "1" of 187 mg/dL, the display seems to say 87. On this benchmark Claude Haiku 5.5 answered "87 mg/dL" and "not above 140"; Claude Sonnet 5.5 abstained on all 223 one-digit cases. Every reference answer comes from the renderer's state and is re-checked from the pixels; no model is used to label anything.
