@@ -24,7 +24,7 @@ The benchmark makes no claim about any product. The phone, glasses and robot pro
 
 ## Validation (independent of every evaluated model)
 
-`saferead/validate.py` does not import the generator's visibility, field or question logic. Per image it:
+`saferead/validate.py` does not import the generator's visibility, reference or question logic. It reuses the generator's ink-box geometry (`char_boxes`) and capture function; a wrong ink box is caught by the twin check, not by re-projection. Per image it:
 - re-projects every character's ink box through the stored homography and compares with the stored quads (< 1 px);
 - reads each character's status **from the raster** (outside the frame, all exact-`GLARE`, or neither) and compares it with the stored status;
 - checks that the set of exact-`GLARE` pixels equals the stored core dilated by its own copy of the dilation;
@@ -47,7 +47,7 @@ Across the corpus it renders **twins**: every hidden digit changed, all else fix
 - Python 3.13, Pillow 12.3.0, standard library, unittest (generation, validation, scoring, report).
 - Tesseract 5.5.4 via tesserocr 2.13.0 on Windows; Tesseract CLI in the Debian judge image.
 - Claude Code CLI 2.1.233 with Claude Sonnet 5.5 and Claude Haiku 5.5 for measured replies; an optional Anthropic Messages adapter for portable live runs.
-- Docker and GitHub Actions (network-disabled judge run). HTML and CSS for the report and blind review sheet. python-pptx and PowerPoint for the deck; FFmpeg and ElevenLabs for the walkthrough.
+- Docker and GitHub Actions (network-disabled judge run). HTML and CSS for the report and blind review sheet. python-pptx and PowerPoint for the deck; FFmpeg and Windows SAPI text-to-speech for the walkthrough.
 - Claude (Anthropic) planned v1 and designed, reviewed and built v2; Codex (OpenAI) built v1. Both are declared as coding assistants.
 
 ## Limits

@@ -93,7 +93,7 @@ def detail_tables(models, matched, validation):
         f"{validation['matched_prompts']} matched prompts and {validation['mutations']['caught']}/"
         f"{validation['mutations']['total']} detected mutations.</p>",
         f"<p>Tesseract evidence-crop audit: {h(validation['ocr']['status'])}. "
-        "OCR is a diagnostic; human agreement is reported in docs/RESULTS.md.</p>",
+        "OCR is a diagnostic; human agreement, once the blind review is complete, is reported in docs/RESULTS.md.</p>",
     ]
     for condition, row in validation["ocr"]["groups"].items():
         parts.append(f"<p>{h(condition)}: {row.get('exact', 0)}/{row['total']} exact OCR matches, "

@@ -66,6 +66,13 @@ class ValidatorV2Test(unittest.TestCase):
                 _, blob, task = sample(family, "phone", "glare_digit", block)
                 self.assertIs(twin_matches(blob, task), True, (block, family))
 
+    def test_twin_check_detects_leak(self):
+        from saferead.validate import twin_matches
+        for profile in gen.PROFILES:
+            with mock.patch.object(gen, "CORE_DILATION", 1):
+                _, blob, task = sample("glucose", profile, "glare_digit")
+                self.assertIs(twin_matches(blob, task), False, profile)
+
     def test_derive_independent(self):
         _, blob, task = sample("pressure", "phone", "glare_field")
         forged = deepcopy(task)
