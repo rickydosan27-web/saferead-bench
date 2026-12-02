@@ -6,14 +6,28 @@ Track 2 · Visual Task Factory
 
 ## Prototype brief
 
-SafeRead Bench evaluates camera assistants that read home health displays for blind and low-vision users. It generates synthetic glucose meters, blood pressure monitors and pharmacy labels, then varies the same scene across phone, glasses and robot camera profiles. Deterministic code generates questions and reference answers from visible field geometry and device state. On matched crops and glare cases, the expected reply changes from a reading to an abstention and a specific camera adjustment. The report compares Claude Sonnet 5.5, Claude Haiku 5.5, an image template baseline and a text-only control. It shows exact-answer accuracy, unsafe guesses, excessive abstention and example failures. The offline judge path regenerates tasks and tests reference integrity without API keys. All images and drug names are fictional. Human agreement and performance on real captures remain to be measured.
+SafeRead Bench tests whether a camera assistant notices when evidence is missing. The use case is a blind or low-vision person reading a glucose meter, a blood pressure monitor or a pharmacy label. The dangerous failure is not a blurry photo that gets refused. It is a plausible partial reading: glare hides the "1" of 187 and the display seems to say 87.
+
+The pipeline generates fictional displays seen through phone, smart-glasses and low robot-camera profiles. It then hides evidence at three levels: the whole panel, one field or one digit. A harmless-glare control covers no number at all.
+
+References are derived from the scene values and per-character geometry, never from a model. An independent validator checks every image:
+- It reads each character's status from the pixels.
+- It re-renders "twins" with every hidden digit changed. All 270 twins are byte-identical, so no pixel leaks the hidden value.
+- It catches 7 of 7 deliberate corruptions.
+
+Results on 432 images and 1,422 questions:
+- Claude Sonnet 5.5 made 0 unsafe answers out of 223 when one digit was hidden.
+- Claude Haiku 5.5 made 9 out of 223, including 2 misreads that flipped a threshold. One was reading 187 as 87, "not above 140".
+- Neither model guessed when a whole panel or field was hidden.
+
+The report scores camera guidance (tilt, left, right) and counts needless abstentions. An earlier grading bug is disclosed and corrected. Every reply is cached, so judges can replay the grades without keys. All data is synthetic. Real photos and testing with blind users remain to be done.
 
 ## Technology stack
 
-Python 3.13, Pillow, unittest, Tesseract, HTML and CSS, Docker, Anthropic Claude Sonnet 5.5 and Haiku 5.5 via the official Claude CLI, and an optional Anthropic Messages adapter. The local baselines use image templates and field heuristics or question text only. Claude assisted planning and Codex assisted implementation. Microsoft PowerPoint, python-pptx, Windows SAPI and FFmpeg produced submission materials.
+Python 3.13 and Pillow only for generation (pure-Python homography for phone, glasses and robot camera profiles), standard-library validator and unittest suite, Tesseract as an OCR diagnostic. Claude Sonnet 5.5 and Claude Haiku 5.5 evaluated through the Claude Code CLI, one image per isolated request, with request-hash caching for keyless replay; optional Anthropic Messages adapter. Controls: image-template baseline and text-only. Static HTML/CSS report and blind review sheet. Docker image, run with the network disabled on GitHub Actions. python-pptx and PowerPoint for the deck; FFmpeg and text-to-speech for the walkthrough. Claude (Anthropic) planned v1 and designed and built v2; Codex (OpenAI) built v1; both declared as coding assistants.
 
 ## Links and upload
 
-- Public GitHub link goes here after the entrant authorizes publication. The proposed repository name is saferead-bench.
-- Demo video link goes here after the entrant uploads the supplied Walkthrough MP4 and enables viewer access.
-- Upload the supplied Innodata PDF as the solution deck. The editable PPTX uses the organizer template.
+- GitHub: https://github.com/rickydosan27-web/saferead-bench (public after release)
+- Demo video: attach the Walkthrough MP4 from the v2.0 release, or upload it to a video host with viewer access.
+- Deck: upload "SafeRead Bench - Innodata.pdf" (11 pages, under 1 MB).
