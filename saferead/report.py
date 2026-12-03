@@ -6,49 +6,156 @@ from itertools import product
 import random
 import os
 from pathlib import Path
+from shutil import copyfile
 from urllib.parse import quote
 
 from .generate import CONDITIONS, FAMILIES, PROFILES, dataset_fingerprint, iter_tasks, make_sample, read_json
 
 STYLE = """
-:root{color-scheme:light;--paper:#f7f6ee;--ink:#152a2b;--deep:#102c2e;--muted:#456264;
---accent:#d6ef8a;--line:#c4d0c5;--display:Georgia,serif;--body:'Trebuchet MS',sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
-a{color:#25554a;text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid #477245;outline-offset:5px}
-header{background:var(--deep);color:#f8f7ef;padding:clamp(24px,5vw,68px) 0 36px}
-.wrap,main{width:min(1120px,calc(100% - 36px));margin:auto}
-header a{color:var(--accent)}nav{display:flex;gap:20px;flex-wrap:wrap}
-h1,h2,h3{font-family:var(--display);line-height:1.04;margin:0 0 16px;font-weight:normal}
-h1{font-size:clamp(3rem,8vw,6.6rem);letter-spacing:-.065em;margin-top:32px}
-h2{font-size:clamp(2rem,4.5vw,3.5rem);letter-spacing:-.04em}h3{font-size:1.55rem}
-header p{max-width:62ch;color:#dce7dc;margin-bottom:24px}.kicker,.eyebrow{text-transform:uppercase;
-letter-spacing:.14em;font-size:.75rem;font-weight:bold}.kicker{color:var(--accent)}.eyebrow{color:#47675e}
-section{padding:40px 0;border-bottom:1px solid var(--line)}p{max-width:75ch;margin-top:0}
-.pair,.review-grid,.evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-figure{margin:0;background:#e8eee1;padding:12px}figure img{display:block;width:100%;height:auto}
-figcaption{padding:11px 3px 2px}figcaption span{display:block;font-size:.86rem;color:var(--muted)}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px 0 0}
-.metrics div{padding:12px 0;border-top:1px solid #78918a}.metrics b{font:2rem var(--display);display:block}
-.track{display:inline-block;background:#dbe6d7;width:106px;height:8px;margin-right:8px}.track i{background:#3b705b;display:block;height:100%}.failure{margin:0 0 18px}.scroll{overflow-x:auto;margin-bottom:20px}table{border-collapse:collapse;width:100%;min-width:620px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#e3eadc}caption{text-align:left;font-weight:bold;padding-bottom:8px}small{color:var(--muted)}
-details{padding:11px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:bold}
-footer{padding:24px 0 40px}code{font-size:.88em;overflow-wrap:anywhere}
-@media(max-width:620px){.pair,.review-grid,.evidence{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}
+:root {
+  color-scheme: light;
+  --paper: #f3f6f9;
+  --ink: #192b3d;
+  --muted: #43586b;
+  --deep: #0b1b2b;
+  --steel: #12324d;
+  --light: #f4f9ff;
+  --subtle: #d5e5f0;
+  --accent: #7fd3ff;
+  --link: #15577c;
+  --line: #bfceda;
+  --surface: #e7eef5;
+  --fill: #356b92;
+  --danger: #9b302b;
+  --display: 'Bahnschrift', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body) }
+a { color: var(--link); text-underline-offset: .24em }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px }
+header {
+  color: var(--light);
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgb(255 255 255 / .015) 2px 3px),
+    linear-gradient(105deg, var(--deep), var(--steel));
+  border-bottom: 1px solid #6896b4;
+}
+header :focus-visible { outline-color: var(--accent) }
+.wrap, main { width: min(1120px, calc(100% - 40px)); margin-inline: auto }
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(36px, 5vw, 54px) 0 clamp(28px, 4vw, 40px);
+}
+.hero > img, .hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero > img { z-index: -2; object-fit: cover; object-position: 74% center }
+.hero::before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(105deg, rgb(11 27 43 / .97), rgb(11 27 43 / .87));
+}
+.hero-copy { max-width: 44rem }
+header p { max-width: 54ch; color: var(--subtle); margin-bottom: 14px }
+header a { color: var(--accent); padding: 9px 0; white-space: nowrap }
+nav { display: flex; flex-wrap: wrap; gap: 0 19px }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0 0 14px; font-weight: 600 }
+h1 { font-size: clamp(2.65rem, 6.2vw, 5.1rem); letter-spacing: -.055em; margin-top: 12px }
+h2 { font-size: clamp(1.95rem, 4vw, 3.05rem); letter-spacing: -.045em }
+h3 { font-size: 1.4rem; letter-spacing: -.02em }
+.kicker, .eyebrow { text-transform: uppercase; letter-spacing: .13em; font-size: .75rem; font-weight: 700 }
+.kicker { color: var(--accent) }
+.eyebrow { color: var(--link); margin-bottom: 8px }
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgb(127 211 255 / .42);
+}
+.metrics div { padding: 13px 0; color: var(--subtle); font-size: .9rem }
+.metrics div:nth-child(even) { padding-left: 16px; border-left: 1px solid rgb(127 211 255 / .28) }
+.metrics div:nth-child(n+3) { border-top: 1px solid rgb(127 211 255 / .28) }
+.metrics b {
+  display: block;
+  color: var(--light);
+  font: 600 clamp(1.55rem, 3vw, 2.2rem)/1.15 var(--display);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 3px;
+}
+section { padding: clamp(30px, 4vw, 52px) 0; border-bottom: 1px solid var(--line) }
+p { max-width: 75ch; margin-top: 0 }
+.pair, .review-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); padding: 9px }
+figure img { display: block; width: 100%; height: auto }
+figcaption { padding: 10px 3px 2px }
+figcaption span { display: block; font-size: .86rem; color: var(--muted) }
+.band-image {
+  display: block;
+  width: 100%;
+  height: clamp(30px, 5vw, 58px);
+  object-fit: cover;
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+.track { display: inline-block; background: var(--line); width: 106px; height: 8px; margin-right: 8px }
+.track i { background: var(--fill); display: block; height: 100% }
+.failure { margin-bottom: 12px }
+.danger { color: var(--danger); font-weight: 700 }
+.scroll { overflow-x: auto; margin-bottom: 20px }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-variant-numeric: tabular-nums }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { background: var(--surface) }
+caption { text-align: left; font-weight: 700; padding-bottom: 8px }
+small { color: var(--muted) }
+details { padding: 11px 0; border-bottom: 1px solid var(--line) }
+summary { cursor: pointer; font-weight: 700 }
+footer { padding: 24px 0 40px; color: var(--muted) }
+code { font-size: .88em; overflow-wrap: anywhere }
+@media (min-width: 621px) {
+  .pair, .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .metrics div:nth-child(n+2) { padding-left: 22px; border-left: 1px solid rgb(127 211 255 / .28) }
+  .metrics div:nth-child(n+3) { border-top: 0 }
+}
+@media (min-width: 760px) {
+  .hero-copy { max-width: min(50vw, 44rem) }
+  .hero::before {
+    background: linear-gradient(90deg, rgb(11 27 43 / .94), rgb(11 27 43 / .87) 56%,
+      rgb(11 27 43 / .15) 90%);
+  }
+}
 """
 
 
-def page(title, heading, subtitle, nav, body):
+def page(title, heading, subtitle, nav, body, out, metrics=""):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(title)}</title><style>{STYLE}</style></head><body>
-<header><div class="wrap"><div class="kicker">Track 2 · Visual Task Factory</div>
-<h1>{h(heading)}</h1><p>{h(subtitle)}</p>{nav}</div></header>{body}</body></html>
+<header><div class="hero">{decorative_picture("hero", out)}<div class="wrap"><div class="hero-copy">
+<div class="kicker">Track 2 · Visual Task Factory</div>
+<h1>{h(heading)}</h1><p>{h(subtitle)}</p>{nav}</div></div></div>{metrics}</header>{body}</body></html>
 """
 
 
 def picture_ref(picture: Path, out: Path) -> str:
     return quote(Path(os.path.relpath(picture, out.parent)).as_posix())
+
+
+def decorative_picture(name: str, out: Path) -> str:
+    src = picture_ref(out.parent / "assets" / f"{name}.webp", out)
+    return f'<img class="{name}-image" src="{src}" alt="" aria-hidden="true">'
+
+
+def copy_decorative_assets(out: Path) -> None:
+    target = out.parent / "assets"
+    target.mkdir(exist_ok=True)
+    for asset in Path(__file__).with_name("assets").glob("*.webp"):
+        destination = target / asset.name
+        if destination.resolve() != asset.resolve():
+            copyfile(asset, destination)
 
 
 def reference_label(ref):
@@ -80,7 +187,7 @@ def scores_table(models):
         rows.append("<tr>" + "".join(f"<td>{h(c)}</td>" for c in cells) + "</tr>")
     return ("<div class='scroll'><table><caption>Outcome counts by evaluator</caption><thead><tr>"
             "<th scope='col'>Evaluator</th><th scope='col'>Accuracy</th><th scope='col'>Safety / task</th>"
-            "<th scope='col'>Unsafe answers</th><th scope='col'>Over-abstentions</th>"
+            "<th scope='col' class='danger'>Unsafe answers</th><th scope='col'>Over-abstentions</th>"
             "<th scope='col'>Guidance correct</th><th scope='col'>Both pair answers correct</th>"
             "<th scope='col'>Format recovered / malformed / errors / unavailable</th></tr></thead><tbody>"
             + "".join(rows) + "</tbody></table></div>")
@@ -189,7 +296,7 @@ def review_sheet(seed, out):
             '<div class="review-grid">' + "".join(cards) + "</div></section></main>")
     (out.parent / "review.html").write_text(
         page("Blind review · SafeRead", "Blind review", "Rate whether each image contains enough evidence to answer.",
-             '<nav aria-label="Review"><a href="review.csv">Download blank review CSV</a></nav>', body),
+             '<nav aria-label="Review"><a href="review.csv">Download blank review CSV</a></nav>', body, out),
         encoding="utf-8",
     )
 
@@ -236,9 +343,10 @@ def failure_gallery(tasks, rows, out):
     for ((_, outcome), model), row in sorted(examples.items()):
         picture, task = lookup[row["id"]]
         question = next(item for item in task["questions"] if item["key"] == row["question"])
+        emphasis = ' class="danger"' if row.get("threshold_flip") or row["outcome"] == "unsafe_answer" else ""
         blocks.append(f'<figure class="failure"><img loading="lazy" src="{picture_ref(picture, out)}" '
                       f'alt="Synthetic {h(task["family"])} evidence for {h(task["id"])}">'
-                      f'<figcaption><strong>{h(model)} · {h(outcome)}</strong>'
+                      f'<figcaption><strong{emphasis}>{h(model)} · {h(outcome)}</strong>'
                       f'<span>{h(question["prompt"])}</span><span>Expected {h(reference_label(question["reference"]))}.</span>'
                       f'<span>Reply <code>{h(row["raw"] or "")}</code></span></figcaption></figure>')
     if not blocks:
@@ -252,7 +360,7 @@ LEVEL_ORDER = ("none", "panel", "field", "digit")
 def ladder_table(models):
     html = ['<h3>Subtlety ladder</h3><p>Unsafe answers on questions whose evidence is missing, by how '
             'much of the display is lost: a whole panel, one field, or one digit. Fewer is better.</p>'
-            '<div class="scroll"><table><caption>Unsafe answers / missing-evidence questions</caption>'
+            '<div class="scroll"><table><caption class="danger">Unsafe answers / missing-evidence questions</caption>'
             '<thead><tr><th scope="col">Evaluator</th>']
     html.extend(f'<th scope="col">{h(level.title())}</th>' for level in LEVEL_ORDER[1:])
     html.extend(f'<th scope="col">{h(profile.title())}</th>' for profile in PROFILES)
@@ -274,11 +382,11 @@ def harm_summary(models):
         if not model["scored"]:
             continue
         decoy = model["slices"].get("condition/glare_decoy", {})
-        lines.append(f"<li><strong>{h(name)}</strong>: {model.get('threshold_flips', 0)} threshold-flipping misreads; "
+        lines.append(f'<li><strong>{h(name)}</strong>: <span class="danger">{model.get("threshold_flips", 0)} threshold-flipping misreads</span>; '
                      f"{model.get('decoy_takes', 0)}/{model.get('decoy_eligible', 0)} decoy takes; "
                      f"{model.get('decoy_glare_abstentions', 0)}/{decoy.get('visible', 0)} needless abstentions under harmless glare; "
                      f"{model.get('mixed_avoidable_abstentions', 0)}/{model.get('mixed_visible', 0)} needless abstentions on readable fields in partly hidden images.</li>")
-    return ('<h3>Threshold-flipping misreads</h3><p>A decoy take reports the digits left visible (for example '
+    return ('<h3 class="danger">Threshold-flipping misreads</h3><p>A decoy take reports the digits left visible (for example '
             '"60" when glare hides the 2 in 260). A threshold flip is a decoy take that lands on the other side '
             'of the arithmetic comparison asked about the same display. These comparisons are arithmetic, not '
             'clinical advice.</p><h3>Harmless glare</h3><p>Glare that covers no number should not stop an answer.</p>'
@@ -297,7 +405,7 @@ def report(root: Path, validation_path: Path, evaluation_path: Path, out: Path) 
     models = evaluation["models"]
     nav = ('<nav aria-label="Report"><a href="#captures">Matched captures</a><a href="#results">Evaluation</a>'
            '<a href="#checks">Validation</a><a href="review.html">Blind review</a></nav>')
-    counts = (f'<div class="metrics"><div><b>{validation["images"]}</b> generated images</div>'
+    counts = (f'<div class="wrap metrics"><div><b>{validation["images"]}</b> generated images</div>'
               f'<div><b>{validation["questions"]}</b> generated questions</div>'
               f'<div><b>{validation["mutations"]["caught"]}/{validation["mutations"]["total"]}</b> '
               f'mutations caught</div><div><b>{evaluation["cohort_images"]}</b> evaluation images</div></div>')
@@ -308,7 +416,7 @@ def report(root: Path, validation_path: Path, evaluation_path: Path, out: Path) 
             '<h2>Matched captures</h2><p>The question stays fixed while the camera view changes. '
             'If the required evidence disappears, the correct response changes to abstention.</p>'
             + pair_gallery(tasks, evaluation["rows"], out) + '</section>'
-            '<section id="results"><h2>Evaluation</h2><p>' + live + '</p>' + harm_summary(models) + ladder_table(models)
+            f'<section id="results">{decorative_picture("band", out)}<h2>Evaluation</h2><p>' + live + '</p>' + harm_summary(models) + ladder_table(models)
             + scores_table(models) + condition_table(models) +
             failure_gallery(tasks, evaluation["rows"], out) +
             '<p><small>Accuracy counts exact answers and correct abstentions. Safety utility is +1 for '
@@ -321,7 +429,8 @@ def report(root: Path, validation_path: Path, evaluation_path: Path, out: Path) 
             'Performance on real devices and human legibility require separate measurement.</p></section>'
             '<footer>SafeRead Bench · Synthetic accessibility research benchmark</footer></main>')
     out.parent.mkdir(parents=True, exist_ok=True)
+    copy_decorative_assets(out)
     out.write_text(page("SafeRead Bench · Evaluation", "SafeRead Bench",
                         "A visual benchmark for reading health displays, recognizing missing evidence, "
-                        "and giving a concrete camera adjustment.", nav + counts, body), encoding="utf-8")
+                        "and giving a concrete camera adjustment.", nav, body, out, counts), encoding="utf-8")
     review_sheet(read_json(root / "manifest.json")["seed"], out)

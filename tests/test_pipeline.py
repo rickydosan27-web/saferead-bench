@@ -57,6 +57,30 @@ class PipelineTest(unittest.TestCase):
             self.assertNotEqual(stale.returncode, 0)
             self.assertFalse((root / "stale.html").exists())
 
+    def test_report_copies_accessible_decorative_assets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            tasks = root / "tasks"
+            validation = root / "validation.json"
+            evaluation = root / "evaluation.json"
+            output = root / "published report" / "report.html"
+            for command in (
+                ("generate", "--seed", 42, "--n", 8, "--out", tasks),
+                ("validate", tasks, "--out", validation),
+                ("evaluate", tasks, "--models", "text-only", "--out", evaluation),
+                ("report", tasks, "--validation", validation, "--evaluation", evaluation, "--out", output),
+            ):
+                result = self.run_cli(*command)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            hero = output.parent / "assets" / "hero.webp"
+            self.assertTrue(hero.is_file(), "report must copy its hero alongside the output")
+            self.assertEqual(hero.read_bytes(), (Path("saferead") / "assets" / hero.name).read_bytes())
+            for page in (output, output.with_name("review.html")):
+                with self.subTest(page=page.name):
+                    markup = page.read_text(encoding="utf-8")
+                    self.assertIn('src="assets/hero.webp" alt="" aria-hidden="true"', markup)
+            self.assertTrue(hero.with_name("band.webp").is_file())
+
     def test_live_requires_authorization_and_key(self):
         with tempfile.TemporaryDirectory() as directory:
             tasks = Path(directory) / "tasks"
