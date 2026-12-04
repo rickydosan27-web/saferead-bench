@@ -213,7 +213,7 @@ text(s, .43, 3.80, 9.1, .30,
      f"{valid['mutations']['caught']}/{valid['mutations']['total']} corruptions caught, Docker CI green.", 12, INK, True)
 text(s, .43, 4.28, 9.1, .70,
      "Correction: v1 reported 241 unsafe Haiku answers. They were a grading error (“can't answer” replies "
-     "scored as guesses); regraded, 0. Real photos, blind-user testing and the clinician blind review remain to be done.", 11, GRAY)
+     "scored as guesses); regraded, 0. Blind clinician review: 71/72 agree with the key; the one miss read 11.3 as 1.3. Real photos and blind-user testing remain to be done.", 11, GRAY)
 note(s, "Synthetic captures of 18 scenes; counts are correlated within a scene, not independent patients or devices.")
 
 deck.core_properties.title = "SafeRead Bench"

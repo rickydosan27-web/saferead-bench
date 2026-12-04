@@ -22,7 +22,7 @@ Full results, the pre-registered hypothesis and limitations: [docs/RESULTS.md](d
 
 - [Sample report](example/report.html): one full block of 72 matched images with the recorded Claude replies and two local controls.
 - [Validation](example/validation.json) and [graded rows](example/evaluation.json).
-- [Blind review sheet](example/review.html) with a blank CSV and a separate answer key.
+- [Blind review sheet](example/review.html) with a blank CSV, a separate answer key, the entrant's filled labels (`example/review-labels.csv`) and `tools/score_review.py`.
 - The full 432-image evidence ZIP and the walkthrough video are attached to the latest GitHub release. The tracked `example/` block (block 0) happens to contain no Haiku failures; the headline cases, such as 187 read as 87, are in the release ZIP (for example `tasks/003-4bd0dd4c0b0b`, with `report.html` and `evaluation.json`).
 
 ## Run locally
@@ -59,4 +59,4 @@ The request cap and conservative dollar reserve are checked before sending any l
 
 ## Submission boundary
 
-All devices, drug names and values are fabricated. Comparisons in questions are arithmetic. Human agreement and performance on real camera captures are open measurements. The benchmark is for evaluating assistive reading behavior. It gives no diagnosis or treatment recommendations.
+All devices, drug names and values are fabricated. Comparisons in questions are arithmetic. One clinician's blind review is in docs/RESULTS.md; agreement across independent reviewers and performance on real camera captures are open measurements. The benchmark is for evaluating assistive reading behavior. It gives no diagnosis or treatment recommendations.

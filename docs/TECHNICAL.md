@@ -55,4 +55,4 @@ Across the corpus it renders **twins**: every hidden digit changed, all else fix
 - Synthetic displays on plain backgrounds in English; 18 scene states per 432-image run. Captures of one scene are correlated, so counts are not independent patients or devices.
 - Camera profiles are approximations (perspective, light, blur), with no lens distortion and no real device measurements. Glare is an opaque core plus a soft halo; real specular glare can be partially transparent, which this benchmark deliberately excludes to keep every label provable.
 - Missing-evidence labels are strict: a partially visible character makes its field unreadable, and the leading "20" of a year is not treated as inferable.
-- One clinician (the entrant) reviews a blind sample; testing with blind or low-vision participants and on real photos remains to be done.
+- One clinician (the entrant) reviewed a 72-image blind sample (71/72 agreement, see RESULTS.md); several independent reviewers, testing with blind or low-vision participants and on real photos remains to be done.

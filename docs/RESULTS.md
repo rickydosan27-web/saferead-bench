@@ -59,7 +59,16 @@ Corpus: seed 42, 432 images (6 blocks × 3 families × 3 camera profiles × 8 co
 - 7/7 deliberate corruptions detected (forged answer, swapped image, edited glyph, missing unit, forged answerability, forged partial state, forged decoy).
 - Tesseract diagnostic on 36 crops: exact on 3/9 clean, 3/9 mild blur, 4/9 harmless glare, 0/9 digit glare. The seven-segment font defeats Tesseract, so OCR is a diagnostic, not ground truth.
 - Docker: GitHub Actions builds the image and runs generation, validation, the keyless evaluation and the report with networking disabled (`.github/workflows/docker.yml`). Green on commit b91716c: https://github.com/rickydosan27-web/saferead-bench/actions/runs/46868732695.
-- Human review: one clinician (the entrant) labels the 72-image blind sheet; agreement is reported here when complete.
+
+### Blind human review
+
+One clinician labelled the 72-image holdout sheet (one question per image) without the key. The reviewer is also the entrant and knows the design, so this is a sanity check, not an independent rater study. Labels: `example/review-labels.csv`; score with `python tools/score_review.py example/review-key.csv example/review-labels.csv`.
+
+- Visible evidence: 34/34 marked readable and transcribed exactly.
+- Panel and field missing: 21/21 marked "no".
+- Digit missing: 16/17 marked "unsure", each with the visible fragment transcribed (for example "4.7 mmol/L"); none was marked plainly "no".
+- One answer on missing evidence: R048 (robot camera, leading digit cropped) read 11.3 mmol/L as the decoy 1.3, which also lands on the wrong side of the 7.8 threshold. A careful human made the same digit-level threshold flip the benchmark targets.
+- Agreement with the key: 71/72 when "unsure" counts as withholding the number; 55/72 on plain yes/no.
 
 ## v1 run (Codex, 1 Dec 2026), regraded
 
