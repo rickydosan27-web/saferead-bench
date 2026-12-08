@@ -1,6 +1,6 @@
 # SafeRead Bench
 
-[![docker-judge](https://github.com/rickydosan27-web/saferead-bench/actions/workflows/docker.yml/badge.svg)](https://github.com/rickydosan27-web/saferead-bench/actions/workflows/docker.yml) · [Release v2.0: evidence ZIP and walkthrough video](https://github.com/rickydosan27-web/saferead-bench/releases/tag/v2.0)
+[![docker-judge](https://github.com/rickydosan27-web/saferead-bench/actions/workflows/docker.yml/badge.svg)](https://github.com/rickydosan27-web/saferead-bench/actions/workflows/docker.yml) · [Release v2.0: evidence ZIP and walkthrough video](https://github.com/rickydosan27-web/saferead-bench/releases/tag/v2.0) · **[Live report](https://rickydosan27-web.github.io/saferead-bench/)** ([blind review sheet](https://rickydosan27-web.github.io/saferead-bench/review.html))
 
 A visual task factory for the Innodata AI Hackathon, Track 2. It tests whether a camera assistant can safely read home health displays for blind and low-vision users: glucose meters, blood pressure monitors and fictional pharmacy labels, photographed through a phone, smart glasses or a robot camera.
 

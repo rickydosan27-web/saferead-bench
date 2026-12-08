@@ -20,6 +20,7 @@ Python 3.13 + Pillow for generation (pure-Python homography for phone, smart-gla
 
 ## Links and upload
 
+- Deployed prototype: https://rickydosan27-web.github.io/saferead-bench/ (GitHub Pages, rebuilt from `example/` on every push)
 - GitHub: https://github.com/rickydosan27-web/saferead-bench
 - Demo video: https://drive.google.com/file/d/1ezKwMAlToKB19-GzZ_rZfGeKXKDVL_Bq/view?usp=drivesdk (same MP4 as the v2.0 release asset)
 - Deck: upload `submission/SafeRead Bench - Innodata.pdf` (11 pages, under 1 MB).
